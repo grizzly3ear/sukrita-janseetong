@@ -1,14 +1,15 @@
-/* ── FONT: drop LINE Seed Sans TH files into /fonts (see README note in chat) ── */
-@font-face{font-family:'LINE Seed Sans TH';font-weight:400;font-display:swap;
-  src:local('LINE Seed Sans TH'),local('LINESeedSansTH-Regular'),url('../fonts/LINESeedSansTH_W_Rg.woff2') format('woff2');}
-@font-face{font-family:'LINE Seed Sans TH';font-weight:700;font-display:swap;
-  src:local('LINE Seed Sans TH Bold'),local('LINESeedSansTH-Bold'),url('../fonts/LINESeedSansTH_W_Bd.woff2') format('woff2');}
+/* ── FONT: LINE Seed Sans TH (self-hosted in /fonts) ── */
+@font-face{font-family:'LINE Seed Sans TH';font-weight:100;font-display:swap;src:url('../fonts/LINESeedSansTH_Th.otf') format('opentype');}
+@font-face{font-family:'LINE Seed Sans TH';font-weight:400;font-display:swap;src:url('../fonts/LINESeedSansTH_Rg.otf') format('opentype');}
+@font-face{font-family:'LINE Seed Sans TH';font-weight:700;font-display:swap;src:url('../fonts/LINESeedSansTH.otf') format('opentype');}
+@font-face{font-family:'LINE Seed Sans TH';font-weight:800;font-display:swap;src:url('../fonts/LINESeedSansTH_XBd.otf') format('opentype');}
+@font-face{font-family:'LINE Seed Sans TH';font-weight:900;font-display:swap;src:url('../fonts/LINESeedSansTH_He.otf') format('opentype');}
 
 :root{
   --bg:#FFFBF2; --ink:#14121A; --paper:#fff; --muted:#5f5a52;
   --blue:#2B4BFF; --pink:#FF4FA3; --lime:#C8F53A; --yellow:#FFD23F;
   --line:2px solid var(--ink);
-  --font:'LINE Seed Sans TH','Noto Sans Thai',system-ui,sans-serif;
+  --font:'LINE Seed Sans TH',system-ui,sans-serif;
   --r:14px; --max:1120px;
 }
 *{box-sizing:border-box;margin:0;padding:0}

@@ -76,3 +76,10 @@
 }
 .shot.tall img{max-height:560px;object-fit:contain;background:var(--ink)}
 .stop:not(:has(figure)){grid-template-columns:minmax(0,1fr);max-width:44rem}
+
+.booth{padding:.9rem 0;border-top:1px dashed rgba(20,18,26,.25)}
+.booth:first-child{border-top:0;padding-top:0}
+.booth-pics{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:.6rem}
+.booth-pics img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;border:var(--line);cursor:zoom-in}
+.shots.pair{grid-template-columns:1fr 1fr}
+@media (max-width:480px){.shots.pair{grid-template-columns:1fr}}

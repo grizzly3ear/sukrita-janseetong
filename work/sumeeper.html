@@ -5,9 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sumeeper — Case study · Sukrita "TA" Janseetong</title>
 <meta name="description" content="Game UX/UI for Sumeeper: HUD, combat UI and onboarding, iterated across 7 event booths with 100+ players.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preload" href="../fonts/LINESeedSansTH_Rg.otf" as="font" type="font/otf" crossorigin>
 <link rel="stylesheet" href="../css/style.css">
 <link rel="stylesheet" href="../css/case.css">
 </head>
@@ -42,7 +40,7 @@
       <div class="case-ticket-stub" aria-hidden="true">TRIP 03</div>
     </div>
     <figure class="case-hero">
-      <img src="../images/Detail-work/Sumeeper-Detail-Gallery-PC-HUD-open%20tile.png" alt="Sumeeper game board on PC with HUD">
+      <img src="../images/Detail-work/03_HUD_0.png" alt="Sumeeper on PC with the trimmed HUD: only HP and Stamina at the bottom left">
     </figure>
   </section>
 
@@ -82,10 +80,10 @@
             <li>Dropped the wood frame for a cleaner look</li>
           </ul>
         </div>
-        <figure class="shot tall">
-          <img src="../images/Detail-work/Sumeeper-Detail-Design-Mobile-HUD-normal.jfif" alt="Sumeeper HUD on mobile" loading="lazy">
-          <figcaption>HUD on mobile</figcaption>
-        </figure>
+        <div class="shots pair">
+          <figure class="shot"><img src="../images/Detail-work/03_Sumeeper-Detail-Gallery-PC-HUD-open%20tile_old.png" alt="Old HUD with a wooden frame and many stats" loading="lazy"><figcaption>Before: wooden frame, every stat on screen</figcaption></figure>
+          <figure class="shot"><img src="../images/Detail-work/03_HUD_0.png" alt="New HUD with only HP and Stamina" loading="lazy"><figcaption>After: only HP and Stamina</figcaption></figure>
+        </div>
       </article>
 
       <article class="stop" id="combat" data-stop="Combat">
@@ -100,8 +98,8 @@
           <p class="mine">Why 3: choosing a small loadout makes players read the monster and plan a counter, instead of just pressing attack.</p>
         </div>
         <figure class="shot tall">
-          <img src="../images/Detail-work/Sumeeper-Detail-Design-Mobile-Combat.jfif" alt="Sumeeper combat screen on mobile" loading="lazy">
-          <figcaption>Combat on mobile</figcaption>
+          <img src="../images/Detail-work/03_Sumeeper_Combat_Mobile.png" alt="Combat v3 on mobile: the player picks from 3 weapons" loading="lazy">
+          <figcaption>Combat v3: choose from 3 weapons</figcaption>
         </figure>
       </article>
 
@@ -117,7 +115,7 @@
           </ul>
         </div>
         <figure class="shot tall">
-          <img src="../images/Detail-work/Sumeeper-Detail-Gallery-Design-Mobile-HUD-open_tile.jfif" alt="Opening tiles on mobile" loading="lazy">
+          <img src="../images/Detail-work/03_Sumeeper-Detail-Gallery-Design-Mobile-HUD-open_tile_old.jfif" alt="Opening tiles on mobile" loading="lazy">
           <figcaption>Opening tiles on mobile</figcaption>
         </figure>
       </article>
@@ -132,15 +130,34 @@
     <details class="acc">
       <summary>7 booths, one loop: test, fix, test again</summary>
       <div class="acc-body">
-        <ul>
-          <li><b>1 · Game Festival #3:</b> most players got stuck on the new number rule</li>
-          <li><b>2 · TIGS 2025:</b> clearer buttons, icons and animation; returning players saw the difference</li>
-          <li><b>3 · Thailand Digital Content 2026:</b> during depa training, we expanded to PC and mobile</li>
-          <li><b>4 · Play Nation Craft and Play 2026:</b> first PC + mobile build; strong response</li>
-          <li><b>5 · Thai Game Festival 2026:</b> new combat; some players missed its purpose</li>
-          <li><b>6 · Demiduck 2026:</b> trimmed HUD; players completed the new task</li>
-          <li><b>7 · Gamescom asia x Thailand Game Show 2026:</b> B2B and B2C zones; new tutorial, purchase interest</li>
-        </ul>
+        <div class="booth">
+          <p><b>1 · Game Festival #3:</b> most players got stuck on the new number rule</p>
+          <div class="booth-pics"><img src="../images/booths/booth-01-1.jpg" alt="Game Festival #3 booth" loading="lazy"><img src="../images/booths/booth-01-2.jpg" alt="Game Festival #3 booth, players" loading="lazy"></div>
+        </div>
+        <div class="booth">
+          <p><b>2 · TIGS 2025:</b> clearer buttons, icons and animation; returning players saw the difference</p>
+          <div class="booth-pics"><img src="../images/booths/booth-02-1.jpg" alt="TIGS 2025 booth" loading="lazy"><img src="../images/booths/booth-02-2.jpg" alt="TIGS 2025 booth, players" loading="lazy"></div>
+        </div>
+        <div class="booth">
+          <p><b>3 · Thailand Digital Content 2026:</b> during depa training, we expanded to PC and mobile</p>
+          <div class="booth-pics"><img src="../images/booths/booth-03-1.jpg" alt="Thailand Digital Content 2026 booth" loading="lazy"><img src="../images/booths/booth-03-2.jpg" alt="Thailand Digital Content 2026 booth, players" loading="lazy"></div>
+        </div>
+        <div class="booth">
+          <p><b>4 · Play Nation Craft and Play 2026:</b> first PC + mobile build; strong response</p>
+          <div class="booth-pics"><img src="../images/booths/booth-04-1.jpg" alt="Play Nation Craft and Play 2026 booth" loading="lazy"><img src="../images/booths/booth-04-2.jpg" alt="Play Nation Craft and Play 2026 booth, players" loading="lazy"></div>
+        </div>
+        <div class="booth">
+          <p><b>5 · Thai Game Festival 2026:</b> new combat; some players missed its purpose</p>
+          <div class="booth-pics"><img src="../images/booths/booth-05-1.jpg" alt="Thai Game Festival 2026 booth" loading="lazy"><img src="../images/booths/booth-05-2.jpg" alt="Thai Game Festival 2026 booth, players" loading="lazy"></div>
+        </div>
+        <div class="booth">
+          <p><b>6 · Demiduck 2026:</b> trimmed HUD; players completed the new task</p>
+          <div class="booth-pics"><img src="../images/booths/booth-06-1.jpg" alt="Demiduck 2026 booth" loading="lazy"><img src="../images/booths/booth-06-2.jpg" alt="Demiduck 2026 booth, players" loading="lazy"></div>
+        </div>
+        <div class="booth">
+          <p><b>7 · Gamescom asia x Thailand Game Show 2026:</b> B2B and B2C zones; new tutorial, purchase interest</p>
+          <div class="booth-pics"><img src="../images/booths/booth-07-1.jpg" alt="Gamescom asia x Thailand Game Show 2026 booth" loading="lazy"><img src="../images/booths/booth-07-2.jpg" alt="Gamescom asia x Thailand Game Show 2026 booth, players" loading="lazy"></div>
+        </div>
       </div>
     </details>
 
@@ -153,20 +170,9 @@
           <li><b>Safe Points</b>: tiles that never hide a monster, so new players have a safe start. We added them during the first booth and tested on the spot</li>
         </ul>
         <figure class="shot">
-          <img src="../images/Detail-work/Sumeeper-Detail-Design-Safe%20Point.jpg" alt="Safe Point tiles on the board" loading="lazy">
+          <img src="../images/Detail-work/03_Sumeeper-Detail-Design-Safe%20Point_old.jpg" alt="Safe Point tiles on the board" loading="lazy">
           <figcaption>Safe Points</figcaption>
         </figure>
-      </div>
-    </details>
-
-    <details class="acc">
-      <summary>Booth photos</summary>
-      <div class="acc-body">
-        <div class="shots">
-          <figure class="shot"><img src="../images/Detail-work/Sumeeper-Detail-Gallery-Booth-01.JPG" alt="Sumeeper booth" loading="lazy"></figure>
-          <figure class="shot"><img src="../images/Detail-work/Sumeeper-Detail-Gallery-Booth-04.jpeg" alt="Players at the Sumeeper booth" loading="lazy"></figure>
-          <figure class="shot"><img src="../images/Detail-work/Sumeeper-Detail-Gallery-Booth-07.JPG" alt="Sumeeper booth at a game show" loading="lazy"></figure>
-        </div>
       </div>
     </details>
   </section>

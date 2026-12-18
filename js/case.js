@@ -6,7 +6,7 @@
   document.body.appendChild(lb);
   const big = lb.querySelector('img');
 
-  document.querySelectorAll('.case-hero img, .shot img').forEach(img => {
+  document.querySelectorAll('.case-hero img, .shot img, .booth-pics img').forEach(img => {
     img.addEventListener('click', () => {
       big.src = img.src;
       big.alt = img.alt;
