@@ -30,7 +30,7 @@ const WORK = [
 ];
 
 // cases moved to the new layout get their own page; the rest still open in legacy.html
-const NEW_CASES = { '01':'work/principal.html', '02':'work/eastspring.html' };
+const NEW_CASES = { '01':'work/principal.html', '02':'work/eastspring.html', '04':'work/sumeeper.html' };
 const caseUrl = w => w.num ? (NEW_CASES[w.num] || `legacy.html#work/${w.num}`) : null;
 
 function renderWork(){

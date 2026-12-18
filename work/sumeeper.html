@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sumeeper — Case study · Sukrita "TA" Janseetong</title>
+<meta name="description" content="Game UX/UI for Sumeeper: HUD, combat UI and onboarding, iterated across 7 event booths with 100+ players.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/case.css">
+</head>
+<body>
+
+<header class="nav">
+  <a class="logo" href="../index.html" aria-label="Home">TA<span>.</span></a>
+  <nav class="nav-links" aria-label="Main">
+    <a href="../index.html#work">Work</a>
+    <a href="../index.html#about">About</a>
+  </nav>
+  <a class="btn btn-ink" href="../index.html#contact">Say hi</a>
+</header>
+
+<main class="case">
+  <a class="back" href="../index.html#work">← Back to work</a>
+
+  <!-- TICKET HEADER -->
+  <section id="overview" data-stop="Overview">
+    <div class="case-ticket">
+      <div class="case-ticket-main">
+        <p class="label">Game · Case 03</p>
+        <h1>Sumeeper</h1>
+        <p class="case-intro">A roguelike twist on Minesweeper by MeDream Studio. Numbers show the total level of nearby monsters, and a wrong click starts a fight instead of ending the game. I design the player-facing UI.</p>
+        <div class="meta">
+          <div><p class="label">Role</p><p>Game UX/UI Designer</p></div>
+          <div><p class="label">Platform</p><p>PC · Mobile</p></div>
+          <div><p class="label">Timeline</p><p>2025 – now</p></div>
+          <div><p class="label">Status</p><p><span class="pill">On Steam · 2027</span></p></div>
+        </div>
+      </div>
+      <div class="case-ticket-stub" aria-hidden="true">TRIP 03</div>
+    </div>
+    <figure class="case-hero">
+      <img src="../images/Detail-work/Sumeeper-Detail-Gallery-PC-HUD-open%20tile.png" alt="Sumeeper game board on PC with HUD">
+    </figure>
+  </section>
+
+  <!-- 1. SNAPSHOT -->
+  <section class="case-sec" id="snapshot" data-stop="Snapshot">
+    <h2><span class="num">1</span>Snapshot</h2>
+    <div class="snap">
+      <div class="snap-card">
+        <p class="label">The problem</p>
+        <p>The rules look like Minesweeper but work differently. At our first booth, most players got stuck on what the numbers meant.</p>
+      </div>
+      <div class="snap-card">
+        <p class="label">What I did</p>
+        <p>Designed the HUD, combat UI and onboarding, and reworked them after every booth. Game mechanics are designed by the whole team.</p>
+      </div>
+      <div class="snap-card is-out">
+        <p class="label">Outcome</p>
+        <p>Tested at 7 events with 100+ players. DEPA Best Technical Award 2026. Steam page live, release in 2027.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. KEY DECISIONS -->
+  <section class="case-sec" id="decisions">
+    <h2><span class="num">2</span>Key decisions</h2>
+    <div class="stops">
+
+      <article class="stop" id="hud" data-stop="HUD">
+        <div>
+          <p class="label">Stop 1 · HUD</p>
+          <h3>Keep the board clear, group what you need</h3>
+          <p>Character stats sit together in the bottom-left; money, pause and cooking go to the corners. The board in the middle stays free for thinking.</p>
+          <ul>
+            <li>After booth 5, the HUD took too much space</li>
+            <li>I cut the bottom bar to HP and stamina only</li>
+            <li>ATK, SPD and DEF moved to the pre-combat screen</li>
+            <li>Dropped the wood frame for a cleaner look</li>
+          </ul>
+        </div>
+        <figure class="shot tall">
+          <img src="../images/Detail-work/Sumeeper-Detail-Design-Mobile-HUD-normal.jfif" alt="Sumeeper HUD on mobile" loading="lazy">
+          <figcaption>HUD on mobile</figcaption>
+        </figure>
+      </article>
+
+      <article class="stop" id="combat" data-stop="Combat">
+        <div>
+          <p class="label">Stop 2 · Combat UI, 3 versions</p>
+          <h3>From a forced popup to a real choice</h3>
+          <ul>
+            <li><b>v1</b> (booths 1–3): a popup forced a fight when a tile showed a monster</li>
+            <li><b>v2</b> (booths 4–5): a pre-combat screen to fight or flee, using all 6 weapons</li>
+            <li><b>v3</b> (booths 6–7): pick 3 of your weapons before the fight</li>
+          </ul>
+          <p class="mine">Why 3: choosing a small loadout makes players read the monster and plan a counter, instead of just pressing attack.</p>
+        </div>
+        <figure class="shot tall">
+          <img src="../images/Detail-work/Sumeeper-Detail-Design-Mobile-Combat.jfif" alt="Sumeeper combat screen on mobile" loading="lazy">
+          <figcaption>Combat on mobile</figcaption>
+        </figure>
+      </article>
+
+      <article class="stop" id="onboarding" data-stop="Onboarding">
+        <div>
+          <p class="label">Stop 3 · Onboarding</p>
+          <h3>Teach the new rules in the right order</h3>
+          <p>I decided what the tutorial teaches first and in what order, then checked it with our game designer and developers.</p>
+          <ul>
+            <li>Booth 7: players finished the tutorial on their own</li>
+            <li>They still stumbled on game words, so I added tooltips</li>
+            <li>Hover on PC; tap or long-press on mobile</li>
+          </ul>
+        </div>
+        <figure class="shot tall">
+          <img src="../images/Detail-work/Sumeeper-Detail-Gallery-Design-Mobile-HUD-open_tile.jfif" alt="Opening tiles on mobile" loading="lazy">
+          <figcaption>Opening tiles on mobile</figcaption>
+        </figure>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- 3. BEHIND THE SCENES -->
+  <section class="case-sec" id="behind">
+    <h2><span class="num">3</span>Behind the scenes</h2>
+
+    <details class="acc">
+      <summary>7 booths, one loop: test, fix, test again</summary>
+      <div class="acc-body">
+        <ul>
+          <li><b>1 · Game Festival #3:</b> most players got stuck on the new number rule</li>
+          <li><b>2 · TIGS 2025:</b> clearer buttons, icons and animation; returning players saw the difference</li>
+          <li><b>3 · Thailand Digital Content 2026:</b> during depa training, we expanded to PC and mobile</li>
+          <li><b>4 · Play Nation Craft and Play 2026:</b> first PC + mobile build; strong response</li>
+          <li><b>5 · Thai Game Festival 2026:</b> new combat; some players missed its purpose</li>
+          <li><b>6 · Demiduck 2026:</b> trimmed HUD; players completed the new task</li>
+          <li><b>7 · Gamescom asia x Thailand Game Show 2026:</b> B2B and B2C zones; new tutorial, purchase interest</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary>Team mechanics the UI had to explain</summary>
+      <div class="acc-body">
+        <p>We designed these as a team; my job was making them readable.</p>
+        <ul>
+          <li><b>HP and RPG stats</b> (ATK, DEF, SPD) power the combat system</li>
+          <li><b>Safe Points</b>: tiles that never hide a monster, so new players have a safe start. We added them during the first booth and tested on the spot</li>
+        </ul>
+        <figure class="shot">
+          <img src="../images/Detail-work/Sumeeper-Detail-Design-Safe%20Point.jpg" alt="Safe Point tiles on the board" loading="lazy">
+          <figcaption>Safe Points</figcaption>
+        </figure>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary>Booth photos</summary>
+      <div class="acc-body">
+        <div class="shots">
+          <figure class="shot"><img src="../images/Detail-work/Sumeeper-Detail-Gallery-Booth-01.JPG" alt="Sumeeper booth" loading="lazy"></figure>
+          <figure class="shot"><img src="../images/Detail-work/Sumeeper-Detail-Gallery-Booth-04.jpeg" alt="Players at the Sumeeper booth" loading="lazy"></figure>
+          <figure class="shot"><img src="../images/Detail-work/Sumeeper-Detail-Gallery-Booth-07.JPG" alt="Sumeeper booth at a game show" loading="lazy"></figure>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <!-- 4. REFLECTION -->
+  <section class="case-sec" id="reflection" data-stop="Reflection">
+    <h2><span class="num">4</span>Reflection</h2>
+    <p class="reflect">What we think is obvious rarely survives a real player. Watching someone get stuck on something we thought was clear taught me more than any review round.</p>
+  </section>
+
+  <!-- 5. NEXT -->
+  <section class="case-sec">
+    <h2><span class="num">5</span>Next destination</h2>
+    <div class="next">
+      <a href="eastspring.html"><span class="label">Previous trip</span><br>← Eastspring M Choice</a>
+      <a class="to" href="../index.html#work"><span class="label">More trips</span><br>All work →</a>
+    </div>
+  </section>
+</main>
+
+<nav class="itin" id="itin" aria-label="Page progress">
+  <div class="itin-track">
+    <div class="itin-line" aria-hidden="true"><div class="itin-fill" id="itinFill"></div></div>
+    <span class="itin-plane" id="itinPlane" aria-hidden="true">✈</span>
+    <div class="itin-stops" id="itinStops"></div>
+  </div>
+  <button class="itin-top" id="itinTop" aria-label="Back to top">↑</button>
+</nav>
+
+<script src="../js/itinerary.js"></script>
+<script src="../js/case.js"></script>
+</body>
+</html>
