@@ -29,7 +29,9 @@ const WORK = [
     line:'Information design for a public agency.', badge:'Visual' },
 ];
 
-const caseUrl = w => w.num ? `legacy.html#work/${w.num}` : null;
+// cases moved to the new layout get their own page; the rest still open in legacy.html
+const NEW_CASES = { '01':'work/principal.html' };
+const caseUrl = w => w.num ? (NEW_CASES[w.num] || `legacy.html#work/${w.num}`) : null;
 
 function renderWork(){
   const feat = document.getElementById('featured');
@@ -131,38 +133,6 @@ function setupBoard(){
     .observe(document.querySelector('.board'));
 }
 
-/* ── ITINERARY BAR ── */
-function setupItinerary(){
-  const bar = document.getElementById('itin');
-  const stopsEl = document.getElementById('itinStops');
-  const plane = document.getElementById('itinPlane');
-  const fill = document.getElementById('itinFill');
-  const secs = [...document.querySelectorAll('[data-stop]')];
-
-  stopsEl.innerHTML = secs.map(s=>`<a class="itin-stop" href="#${s.id}"><span>${s.dataset.stop}</span></a>`).join('');
-  const stops = [...stopsEl.children];
-  document.getElementById('itinTop').addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
-
-  const update = () => {
-    const y = scrollY, vh = innerHeight;
-    bar.classList.toggle('is-on', y > document.getElementById('hello').offsetHeight * .6);
-    let active = 0;
-    secs.forEach((s,i)=>{ if (s.offsetTop - vh*.5 <= y) active = i; });
-    // progress between current stop and next one
-    const cur = secs[active], next = secs[active+1];
-    const span = next ? next.offsetTop - cur.offsetTop : 1;
-    const local = next ? Math.min(1, Math.max(0, (y + vh*.5 - cur.offsetTop) / span)) : 0;
-    const a = stops[active], b = stops[active+1] || a;
-    const x = a.offsetLeft + a.offsetWidth/2 + ((b.offsetLeft + b.offsetWidth/2) - (a.offsetLeft + a.offsetWidth/2)) * local;
-    plane.style.left = x + 'px';
-    fill.style.width = x + 'px';
-    stops.forEach((s,i)=>s.classList.toggle('is-done', i<=active));
-  };
-  addEventListener('scroll', update, {passive:true});
-  addEventListener('resize', update);
-  update();
-}
-
 /* ── COPY EMAIL ── */
 function setupCopy(){
   const btn = document.getElementById('copyEmail'), note = document.getElementById('copyNote');
@@ -177,5 +147,4 @@ renderWork();
 setupFilter();
 setupTicket();
 setupBoard();
-setupItinerary();
 setupCopy();

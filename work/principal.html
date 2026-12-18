@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Principal TH — Case study · Sukrita "TA" Janseetong</title>
+<meta name="description" content="Redesigning a live provident-fund app: a white, clean theme, PIN login and a real-time ID photo check.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/case.css">
+</head>
+<body>
+
+<header class="nav">
+  <a class="logo" href="../index.html" aria-label="Home">TA<span>.</span></a>
+  <nav class="nav-links" aria-label="Main">
+    <a href="../index.html#work">Work</a>
+    <a href="../index.html#about">About</a>
+  </nav>
+  <a class="btn btn-ink" href="../index.html#contact">Say hi</a>
+</header>
+
+<main class="case">
+  <a class="back" href="../index.html#work">← Back to work</a>
+
+  <!-- TICKET HEADER -->
+  <section id="overview" data-stop="Overview">
+    <div class="case-ticket">
+      <div class="case-ticket-main">
+        <p class="label">Fintech · Case 01</p>
+        <h1>Principal TH</h1>
+        <p class="case-intro">A mobile provident-fund app by Principal Asset Management, in alliance with CIMB Thai. I redesigned most of its screens and two key flows inside the existing design system.</p>
+        <div class="meta">
+          <div><p class="label">Role</p><p>UX/UI Designer</p></div>
+          <div><p class="label">Platform</p><p>iOS · Android</p></div>
+          <div><p class="label">Worked with</p><p>PM, SA, Dev, QA, client</p></div>
+          <div><p class="label">Status</p><p><span class="pill">Live</span></p></div>
+        </div>
+      </div>
+      <div class="case-ticket-stub" aria-hidden="true">TRIP 01</div>
+    </div>
+    <figure class="case-hero">
+      <img src="../images/Detail-work/Principal-Detail-Revamp-2.png" alt="Sign-up screens before (blue theme) and after (white clean theme)">
+    </figure>
+  </section>
+
+  <!-- 1. SNAPSHOT -->
+  <section class="case-sec" id="snapshot" data-stop="Snapshot">
+    <h2><span class="num">1</span>Snapshot</h2>
+    <div class="snap">
+      <div class="snap-card">
+        <p class="label">The problem</p>
+        <p>Heavy all-blue screens made financial info hard to scan. New users who uploaded a blurry ID photo got stuck, with no sign that anything was wrong.</p>
+      </div>
+      <div class="snap-card">
+        <p class="label">What I did</p>
+        <p>Redesigned most screens to a white, clean theme, then designed the PIN login states and a real-time ID photo check. The PM and SA set the flow structure.</p>
+      </div>
+      <div class="snap-card is-out">
+        <p class="label">Outcome</p>
+        <p>Live in the app, in Thai and English. Auto Approve aims to get new users investing in about 5 minutes (a design target, not yet measured).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. KEY DECISIONS -->
+  <section class="case-sec" id="decisions">
+    <h2><span class="num">2</span>Key decisions</h2>
+    <div class="stops">
+
+      <article class="stop" id="revamp" data-stop="Revamp">
+        <div>
+          <p class="label">Stop 1 · UI revamp</p>
+          <h3>From corporate blue to a white, clean theme</h3>
+          <p>Full-blue backgrounds felt institutional but heavy. White space and calmer type let people read numbers and steps without strain.</p>
+          <ul>
+            <li>Scope: soft onboarding, log-in, PIN, home, transactions and more</li>
+            <li>Rethemed icons, text and UI elements; rebuilt some layouts, like log-in</li>
+            <li>Everything stays inside the existing design system</li>
+          </ul>
+        </div>
+        <figure class="shot">
+          <img src="../images/Detail-work/Principal-Detail-Revamp-1.png" alt="Log-in screen before and after the revamp" loading="lazy">
+          <figcaption>Log-in, before → after</figcaption>
+        </figure>
+      </article>
+
+      <article class="stop" id="pin" data-stop="PIN">
+        <div>
+          <p class="label">Stop 2 · PIN login</p>
+          <h3>A shortcut that feels safe, not heavy</h3>
+          <p>A new log-in method: a PIN instead of typing the full password. It had to feel secure without adding friction.</p>
+          <ul>
+            <li>States: first-time setup, regular log-in, wrong PIN, forgot PIN, biometric fallback</li>
+            <li>Matched to the new white theme</li>
+          </ul>
+          <p class="mine">My part: adapted the flow to the design system, updated it as client requirements changed, and presented it to the client over several rounds.</p>
+        </div>
+        <figure class="shot">
+          <img src="../images/Detail-work/Principal-Detail-PIN%20Code-Flow-PIN%20Code%20overview.png" alt="Overview of every PIN flow screen in Thai and English" loading="lazy">
+          <figcaption>Every PIN flow, in Thai and English</figcaption>
+        </figure>
+      </article>
+
+      <article class="stop" id="auto-approve" data-stop="Auto Approve">
+        <div>
+          <p class="label">Stop 3 · Auto Approve</p>
+          <h3>Tell people their ID photo works, before it fails</h3>
+          <p>Blurry ID photos couldn't be verified automatically. Users waited for a manual review, and CS had to call them one by one for a new photo.</p>
+          <p class="mine">Decision: check photo quality in real time with OCR, show pass or retake right away, and add a clear “approved, buy-only” state so users know where they stand.</p>
+        </div>
+        <figure class="shot">
+          <img src="../images/Detail-work/Principal-Detail-Auto%20Approve-Ideate%26Design-Flow-Auto%20Approve.png" alt="Auto Approve UI flow" loading="lazy">
+          <figcaption>Auto Approve UI flow</figcaption>
+        </figure>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- 3. BEHIND THE SCENES -->
+  <section class="case-sec" id="behind">
+    <h2><span class="num">3</span>Behind the scenes</h2>
+
+    <details class="acc">
+      <summary>How we found the photo problem</summary>
+      <div class="acc-body">
+        <p>No direct user research on this one. The insight came from weekly meetings with the PO and the CEM team, using CS cases as a proxy for the user’s voice.</p>
+        <p class="quote">How might we give users instant confidence that their ID photo will be accepted, before the system rejects it silently?</p>
+        <figure class="shot">
+          <img src="../images/Detail-work/Principal-Detail-Auto%20Approve-Empathize-Process.png" alt="The e-KYC process before Auto Approve" loading="lazy">
+          <figcaption>The e-KYC process, before</figcaption>
+        </figure>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary>Auto Approve user flow</summary>
+      <div class="acc-body">
+        <figure class="shot">
+          <img src="../images/Detail-work/Principal-Detail-Auto%20Approve-Ideate%26Design-User%20flow.png" alt="Auto Approve user flow" loading="lazy">
+          <figcaption>User flow</figcaption>
+        </figure>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary>Other work on this app</summary>
+      <div class="acc-body">
+        <ul>
+          <li>“Plan Wise, Retire Well”: revamped the retirement-planning flow</li>
+          <li>Banners for LINE OA and in-app notifications</li>
+          <li>User manuals for newly released features</li>
+        </ul>
+        <p>Design system: <a href="https://ux.principal.com/principal-design-system/main/" target="_blank" rel="noopener">Principal Design System ↗</a></p>
+      </div>
+    </details>
+  </section>
+
+  <!-- 4. REFLECTION -->
+  <section class="case-sec" id="reflection" data-stop="Reflection">
+    <h2><span class="num">4</span>Reflection</h2>
+    <p class="reflect">On a live fintech product, the most useful skill was knowing when to raise a flag, who to raise it to, and how fast. Speaking up early saved more rework than any revision round.</p>
+  </section>
+
+  <!-- 5. NEXT -->
+  <section class="case-sec">
+    <h2><span class="num">5</span>Next destination</h2>
+    <div class="next">
+      <a href="../index.html#work"><span class="label">Back</span><br>All work</a>
+      <a class="to" href="../legacy.html#work/02"><span class="label">Next trip</span><br>Eastspring M Choice →</a>
+    </div>
+  </section>
+</main>
+
+<nav class="itin" id="itin" aria-label="Page progress">
+  <div class="itin-track">
+    <div class="itin-line" aria-hidden="true"><div class="itin-fill" id="itinFill"></div></div>
+    <span class="itin-plane" id="itinPlane" aria-hidden="true">✈</span>
+    <div class="itin-stops" id="itinStops"></div>
+  </div>
+  <button class="itin-top" id="itinTop" aria-label="Back to top">↑</button>
+</nav>
+
+<script src="../js/itinerary.js"></script>
+<script src="../js/case.js"></script>
+</body>
+</html>
