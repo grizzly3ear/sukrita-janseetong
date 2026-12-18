@@ -75,3 +75,4 @@
   .snap,.next{grid-template-columns:minmax(0,1fr)}
 }
 .shot.tall img{max-height:560px;object-fit:contain;background:var(--ink)}
+.stop:not(:has(figure)){grid-template-columns:minmax(0,1fr);max-width:44rem}

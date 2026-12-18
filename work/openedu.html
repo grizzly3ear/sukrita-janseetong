@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OpenEdu — Case study · Sukrita "TA" Janseetong</title>
+<meta name="description" content="Replacing a shared Google Sheet with a recruitment back office for Saturday School volunteers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/case.css">
+</head>
+<body>
+
+<header class="nav">
+  <a class="logo" href="../index.html" aria-label="Home">TA<span>.</span></a>
+  <nav class="nav-links" aria-label="Main">
+    <a href="../index.html#work">Work</a>
+    <a href="../index.html#about">About</a>
+  </nav>
+  <a class="btn btn-ink" href="../index.html#contact">Say hi</a>
+</header>
+
+<main class="case">
+  <a class="back" href="../index.html#work">← Back to work</a>
+
+  <!-- TICKET HEADER -->
+  <section id="overview" data-stop="Overview">
+    <div class="case-ticket">
+      <div class="case-ticket-main">
+        <p class="label">EdTech · Case 05</p>
+        <h1>OpenEdu</h1>
+        <p class="case-intro">Saturday School is a volunteer-run foundation that brings free classes to Thai schools. Its HR team recruits volunteers every term. We replaced their shared Google Sheet with a recruitment back office.</p>
+        <div class="meta">
+          <div><p class="label">Role</p><p>UX/UI Designer (volunteer)</p></div>
+          <div><p class="label">Team</p><p>Volunteer team of 6–7</p></div>
+          <div><p class="label">Timeline</p><p>Nov 2024 – Apr 2025</p></div>
+          <div><p class="label">Status</p><p><span class="pill">Live</span></p></div>
+        </div>
+      </div>
+      <div class="case-ticket-stub" aria-hidden="true">TRIP 05</div>
+    </div>
+    <figure class="case-hero">
+      <img src="../images/Detail-work/OpenEdu-Detail-Gallery-01.png" alt="OpenEdu project page with a 7-step recruitment progress bar, and the email composer with auto-fill tokens">
+    </figure>
+  </section>
+
+  <!-- 1. SNAPSHOT -->
+  <section class="case-sec" id="snapshot" data-stop="Snapshot">
+    <h2><span class="num">1</span>Snapshot</h2>
+    <div class="snap">
+      <div class="snap-card">
+        <p class="label">The problem</p>
+        <p>Several HR staff sorted and filtered one Google Sheet at the same time, so rows got shuffled or lost. With around 200 applicants, someone phoned each one to confirm an interview time.</p>
+      </div>
+      <div class="snap-card">
+        <p class="label">What I did</p>
+        <p>Ran user interviews with the team, then designed the email templates, interview slots, main menu, questionnaire builder and admin reporting. Tested with 4 staff over 2 rounds.</p>
+      </div>
+      <div class="snap-card is-out">
+        <p class="label">Outcome</p>
+        <p>The back office is live and used for real recruitment. One shared source of data replaced the spreadsheet, so HR no longer overwrite each other’s work.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. KEY DECISIONS -->
+  <section class="case-sec" id="decisions">
+    <h2><span class="num">2</span>Key decisions</h2>
+    <div class="stops">
+
+      <article class="stop" id="replace" data-stop="One place">
+        <div>
+          <p class="label">Stop 1 · Replace, don’t patch</p>
+          <h3>The team wasn’t slow. The tool was.</h3>
+          <p>We could have cleaned up the sheet with better columns and rules. But the root cause was many people editing one file with no locks. So we chose a back office where every applicant has their own profile.</p>
+          <ul>
+            <li>One profile per applicant, with live status</li>
+            <li>Entries lock while someone is editing, so nothing gets overwritten</li>
+            <li>A 7-step progress bar shows where each project’s recruitment stands</li>
+          </ul>
+        </div>
+        <figure class="shot">
+          <img src="../images/Detail-work/OpenEdu-Detail-Design-UI%20Flow.png" alt="UI flow of the recruitment back office" loading="lazy">
+          <figcaption>UI flow of the back office</figcaption>
+        </figure>
+      </article>
+
+      <article class="stop" id="email" data-stop="Email">
+        <div>
+          <p class="label">Stop 2 · Email templates</p>
+          <h3>Send the right email to everyone at once</h3>
+          <p>HR typed each email by hand. I designed templates for the 3 rounds of recruitment, with tokens that fill in each person’s details.</p>
+          <ul>
+            <li><b>Round 1, screening:</b> pass or fail, with a booking link for those who pass</li>
+            <li><b>Round 2, interview:</b> the official invite once slots are matched</li>
+            <li><b>Round 3, result:</b> a bulk message that closes the round</li>
+            <li>Tokens like name, project, slot and date fill in automatically</li>
+            <li>HR can still send a single email for edge cases</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="stop" id="slots" data-stop="Slots">
+        <div>
+          <p class="label">Stop 3 · Interview slots</p>
+          <h3>No more phoning 200 people</h3>
+          <p>Interviewers often didn’t know their availability early, so slots kept changing. I designed slot management around each project’s capacity instead of fixed times per interviewer.</p>
+          <ul>
+            <li>Admins set slots and a maximum number per project</li>
+            <li>Applicants pick a slot from the booking link</li>
+            <li>Availability updates live, and full slots can’t be double-booked</li>
+          </ul>
+          <p class="mine">This replaced the step where staff phoned every applicant to confirm a time.</p>
+        </div>
+      </article>
+
+      <article class="stop" id="questionnaire" data-stop="Questions">
+        <div>
+          <p class="label">Stop 4 · Questionnaire builder</p>
+          <h3>Reuse the good questions</h3>
+          <p>Every project asked similar screening questions, rebuilt from scratch each time. I designed a builder with a shared question pool.</p>
+          <ul>
+            <li>Pull standard questions from the pool, or write project-specific ones</li>
+            <li>Answers flow straight into the applicant’s profile and the email rounds</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="stop" id="reporting" data-stop="Reporting">
+        <div>
+          <p class="label">Stop 5 · Admin reporting</p>
+          <h3>See the plan and the reality side by side</h3>
+          <p>Admins needed both the big picture and the detail. The dashboard shows planned versus actual numbers per project, and lets them drill into each applicant.</p>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- 3. BEHIND THE SCENES -->
+  <section class="case-sec" id="behind">
+    <h2><span class="num">3</span>Behind the scenes</h2>
+
+    <details class="acc">
+      <summary>User interviews: what we heard</summary>
+      <div class="acc-body">
+        <p>We ran semi-structured interviews with the 2 full-time HR staff to map recruitment from start to finish. I ran sessions, took notes and helped with the analysis.</p>
+        <ul>
+          <li><b>Shared sheet chaos:</b> people sorted and filtered at the same time, so data got shuffled or lost, and they relied on undo and version history</li>
+          <li><b>Phone calls:</b> with about 200 applicants, staff called each person to confirm a time</li>
+          <li><b>Moving slots:</b> interviewers didn’t know their availability early, so slots weren’t fixed</li>
+          <li><b>Too much to read:</b> long free-text answers hid important details, like a request to change subject</li>
+          <li><b>No standard way of working:</b> each person added columns or formulas their own way, and not everyone could use formulas</li>
+        </ul>
+        <figure class="shot">
+          <img src="../images/Detail-work/OpenEdu-Detail-Empathize-Question.png" alt="Interview question guide" loading="lazy">
+          <figcaption>Interview guide</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="../images/Detail-work/OpenEdu-Detail-Define-User_Interview.png" alt="Notes from user interviews" loading="lazy">
+          <figcaption>Interview notes</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="../images/Detail-work/OpenEdu-Detail-Define-PainPoint.png" alt="Pain point summary grouped by interview prep and applicant screening" loading="lazy">
+          <figcaption>Pain points, grouped by stage</figcaption>
+        </figure>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary>How might we…</summary>
+      <div class="acc-body">
+        <ul>
+          <li>…bring every recruitment stage into one place?</li>
+          <li>…stop data being overwritten when several people work at once?</li>
+          <li>…send round updates in a few clicks instead of one email at a time?</li>
+          <li>…match interview slots with clear rules instead of memory and notes?</li>
+        </ul>
+        <figure class="shot">
+          <img src="../images/Detail-work/OpenEdu-Detail-Gallery-Figjam.png" alt="FigJam board from the team’s workshop" loading="lazy">
+          <figcaption>Team FigJam board</figcaption>
+        </figure>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary>Usability testing: V1 → V2</summary>
+      <div class="acc-body">
+        <p>We tested with 4 HR staff in total: 2 per round, in one-on-one sessions.</p>
+        <ul>
+          <li><b>Round 1:</b> button labels, wording and text fields weren’t clear enough, so people couldn’t finish some tasks. They were also nervous about overwriting data.</li>
+          <li><b>V2:</b> clearer labels and instructions, plus reassurance around saving and editing.</li>
+          <li><b>Round 2:</b> the flow worked; we smoothed a few small drop-offs before handing off to developers.</li>
+        </ul>
+        <figure class="shot">
+          <img src="../images/Detail-work/OpenEdu-Detail-Gallery-02.png" alt="Remote testing session, the volunteer team, and a certificate of participation" loading="lazy">
+          <figcaption>Remote testing, the team, and my volunteer certificate</figcaption>
+        </figure>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary>Who did what</summary>
+      <div class="acc-body">
+        <p>This was a volunteer team of 6–7 people. I was part of the core group across interviews, note-taking, design and testing.</p>
+        <ul>
+          <li><b>My screens:</b> email templates and tokens, interview slot management, the main menu, the questionnaire builder and admin reporting</li>
+          <li><b>Shared with the team:</b> research, analysis and the overall direction</li>
+        </ul>
+      </div>
+    </details>
+  </section>
+
+  <!-- 4. REFLECTION -->
+  <section class="case-sec" id="reflection" data-stop="Reflection">
+    <h2><span class="num">4</span>Reflection</h2>
+    <p class="reflect">Talking to the people who use the spreadsheet every day showed problems no one had written down. The fix wasn’t a prettier sheet; it was a tool that fits how they actually work.</p>
+  </section>
+
+  <!-- 5. NEXT -->
+  <section class="case-sec">
+    <h2><span class="num">5</span>Next destination</h2>
+    <div class="next">
+      <a href="tonson.html"><span class="label">Previous trip</span><br>← Tonson LINE OA + CRM</a>
+      <a class="to" href="../legacy.html#work/06"><span class="label">Next trip</span><br>Jumsup →</a>
+    </div>
+  </section>
+</main>
+
+<nav class="itin" id="itin" aria-label="Page progress">
+  <div class="itin-track">
+    <div class="itin-line" aria-hidden="true"><div class="itin-fill" id="itinFill"></div></div>
+    <span class="itin-plane" id="itinPlane" aria-hidden="true">✈</span>
+    <div class="itin-stops" id="itinStops"></div>
+  </div>
+  <button class="itin-top" id="itinTop" aria-label="Back to top">↑</button>
+</nav>
+
+<script src="../js/itinerary.js"></script>
+<script src="../js/case.js"></script>
+</body>
+</html>
