@@ -138,7 +138,7 @@ function setupCopy(){
   const btn = document.getElementById('copyEmail'), note = document.getElementById('copyNote');
   btn.addEventListener('click', ()=>{
     navigator.clipboard?.writeText('sukrita.iam@gmail.com').then(()=>{
-      note.textContent = 'Copied ✓'; setTimeout(()=>note.textContent='Copy', 2000);
+      note.textContent = 'Copied ✓'; note.classList.add('is-copied'); setTimeout(()=>{note.textContent='Copy'; note.classList.remove('is-copied');}, 2000);
     });
   });
 }

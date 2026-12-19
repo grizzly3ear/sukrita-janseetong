@@ -62,9 +62,20 @@
 .next .to{text-align:right}
 
 /* lightbox */
-.lb{border:0;padding:0;background:transparent;max-width:96vw;max-height:94vh}
+.lb{position:fixed;inset:0;margin:auto;width:fit-content;height:fit-content;max-width:96vw;max-height:94vh;border:0;padding:0;background:transparent;overflow:visible}
 .lb::backdrop{background:rgba(20,18,26,.85)}
-.lb img{max-width:96vw;max-height:94vh;border-radius:10px;background:#fff;cursor:zoom-out}
+.lb-frame{position:relative;margin:0}
+.lb img{display:block;max-width:94vw;max-height:90vh;border-radius:10px;background:#fff}
+.lb-close{position:absolute;top:-14px;right:-14px;width:40px;height:40px;border-radius:50%;border:var(--line);background:var(--yellow);color:var(--ink);font-size:1.5rem;line-height:1;font-weight:700;cursor:pointer;box-shadow:3px 3px 0 var(--ink);transition:transform .15s,box-shadow .15s}
+.lb-close:hover{transform:rotate(90deg)}
+.lb-close:active{transform:rotate(90deg) scale(.9);box-shadow:1px 1px 0 var(--ink)}
+.lb[open]{animation:lb-in .2s ease-out}
+.lb[open]::backdrop{animation:fade-in .2s ease-out}
+.lb.is-closing{animation:lb-out .16s ease-in forwards}
+@keyframes lb-in{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+@keyframes lb-out{to{opacity:0;transform:scale(.96)}}
+@keyframes fade-in{from{opacity:0}}
+@media (max-width:480px){.lb-close{top:8px;right:8px}}
 
 @media (max-width:760px){
   .meta,.snap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
@@ -83,3 +94,13 @@
 .booth-pics img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;border:var(--line);cursor:zoom-in}
 .shots.pair{grid-template-columns:1fr 1fr}
 @media (max-width:480px){.shots.pair{grid-template-columns:1fr}}
+
+/* Steam link (Sumeeper) */
+.steam-card{display:grid;grid-template-columns:180px 1fr auto;align-items:center;gap:1.25rem;margin-top:1.25rem;padding:1rem;background:var(--paper);border:var(--line);border-radius:var(--r);text-decoration:none;color:inherit;transition:transform .2s,box-shadow .2s}
+.steam-card:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--ink)}
+.steam-card:active{transform:translate(0,0);box-shadow:2px 2px 0 var(--ink)}
+.steam-img{aspect-ratio:460/215;border-radius:10px;overflow:hidden;background:var(--ink);display:flex;align-items:center;justify-content:center;color:var(--bg);font-size:.75rem;font-weight:700}
+.steam-img img{width:100%;height:100%;object-fit:cover}
+.steam-title{font-size:1.2rem;font-weight:700}
+.steam-text p:last-child{color:var(--muted);font-size:.9rem}
+@media (max-width:760px){.steam-card{grid-template-columns:1fr}.steam-btn{justify-self:start}}
