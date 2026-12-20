@@ -135,13 +135,14 @@ a.st:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--ink)}
 .st-from{color:var(--pink)}
 
 /* ── MOMENTS ── */
-.polaroids{display:flex;flex-wrap:wrap;justify-content:center;gap:1.25rem;margin-top:2rem}
+.polaroids{display:flex;flex-wrap:nowrap;align-items:flex-start;justify-content:center;gap:1.25rem;margin-top:2rem;padding:14px 4px 10px}
 .polaroid{width:200px;background:#fff;padding:.6rem .6rem 0;border:1px solid #ddd5c5;box-shadow:0 2px 0 rgba(20,18,26,.08);transform:rotate(var(--r));transition:transform .25s;position:relative}
 .polaroid::before{content:'';position:absolute;top:-10px;left:50%;width:70px;height:20px;margin-left:-35px;background:var(--yellow);opacity:.85;transform:rotate(-3deg)}
 .polaroid:hover{transform:rotate(0) scale(1.06);z-index:2}
 .polaroid img,.polaroid .ph{width:100%;aspect-ratio:1;object-fit:cover}
 .polaroid .ph{display:flex;align-items:center;justify-content:center;background:#EFEADF;color:var(--muted);font-size:.85rem}
-.polaroid.wide{width:270px}
+.polaroid{flex:1 1 0;min-width:0;max-width:220px}
+.polaroid.wide{flex-grow:1.4;max-width:300px}
 .polaroid.wide img{aspect-ratio:1.41;object-fit:contain;background:#fff}
 .polaroid figcaption{text-align:center;font-weight:700;font-size:.85rem;padding:.6rem 0 .8rem}
 
@@ -164,7 +165,7 @@ a.st:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--ink)}
 .itin-stop::before{content:'';position:absolute;top:50%;margin-top:-12px;width:10px;height:10px;border-radius:50%;border:2px solid var(--ink);background:var(--paper)}
 .itin-stop.is-done{color:var(--ink)}
 .itin-stop.is-done::before{background:var(--blue);border-color:var(--blue)}
-.itin-top{width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:700;flex:0 0 auto}
+.itin-top{width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:700;font-size:1.35rem;line-height:1;display:grid;place-items:center;padding:0;flex:0 0 auto}
 
 /* ── RESPONSIVE ── */
 @media (max-width:860px){
@@ -179,7 +180,9 @@ a.st:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--ink)}
   .nav-links{display:none}
   .proof{grid-template-columns:1fr}
   .itin-stop span{display:none}
-  .polaroid{width:44%}
+  .polaroids{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-1rem;padding-inline:1rem}
+  .polaroid{flex:0 0 62%;max-width:none;scroll-snap-align:center}
+  .polaroid.wide{flex-basis:80%}
 }
 @media (prefers-reduced-motion:reduce){
   *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
