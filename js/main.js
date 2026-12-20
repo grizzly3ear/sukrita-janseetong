@@ -143,7 +143,35 @@ function setupCopy(){
   });
 }
 
+function setupRotator(){
+  const box = document.querySelector('.rotator');
+  if (!box || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const words = box.dataset.words.split(',');
+  let i = 0;
+  const word = box.querySelector('.rot-word');
+  // size the blue pill to the current word (measured live, so it is right once the web font loads)
+  const fit = () => {
+    const cs = getComputedStyle(box);
+    box.style.width = (word.getBoundingClientRect().width + parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight)) + 'px';
+  };
+  document.fonts?.ready.then(fit);
+  addEventListener('resize', fit);
+  fit();
+  setInterval(()=>{
+    if (document.hidden) return;
+    word.classList.add('is-out');
+    setTimeout(()=>{
+      i = (i + 1) % words.length;
+      word.textContent = words[i];
+      word.classList.remove('is-out'); word.classList.add('is-in');
+      fit();
+      setTimeout(()=>word.classList.remove('is-in'), 520);
+    }, 380);
+  }, 2400);
+}
+
 renderWork();
+setupRotator();
 setupFilter();
 setupTicket();
 setupBoard();
