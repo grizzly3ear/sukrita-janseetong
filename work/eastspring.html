@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eastspring M Choice — Case study · Sukrita "TA" Janseetong</title>
+<meta name="description" content="Turning a 10+ section paper form into a step-by-step membership termination flow with e-Signature, across three roles.">
+<link rel="preload" href="../fonts/LINESeedSansTH_Rg.otf" as="font" type="font/otf" crossorigin>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/case.css">
+</head>
+<body>
+
+<header class="nav">
+  <a class="logo" href="../index.html" aria-label="Home">TA<span>.</span></a>
+  <nav class="nav-links" aria-label="Main">
+    <a href="../index.html#work">Work</a>
+    <a href="../index.html#about">About</a>
+  </nav>
+  <a class="btn btn-ink" href="../index.html#contact">Say hi</a>
+</header>
+
+<main class="case">
+  <a class="back" href="../index.html#work">← Back to work</a>
+
+  <!-- TICKET HEADER -->
+  <section id="overview" data-stop="Overview">
+    <div class="case-ticket">
+      <div class="case-ticket-main">
+        <p class="label">Fintech · Case 02</p>
+        <h1>Eastspring M Choice</h1>
+        <p class="case-intro">A corporate provident-fund platform by Eastspring Investments. I designed its Membership Termination flow: one request that moves from the employee, to HR, to the fund committee.</p>
+        <div class="meta">
+          <div><p class="label">Role</p><p>Sole UX/UI Designer</p></div>
+          <div><p class="label">Platform</p><p>Mobile · Web</p></div>
+          <div><p class="label">Worked with</p><p>BA, PM, Dev, client</p></div>
+          <div><p class="label">Status</p><p><span class="pill">Shipped</span></p></div>
+        </div>
+      </div>
+      <div class="case-ticket-stub" aria-hidden="true">TRIP 02</div>
+    </div>
+    <figure class="case-hero">
+      <img src="../images/Detail-work/02_Eastspring-Detail-Gallery-02.png" alt="Fund committee approval history on web, and e-Signature on mobile">
+    </figure>
+  </section>
+
+  <!-- 1. SNAPSHOT -->
+  <section class="case-sec" id="snapshot" data-stop="Snapshot">
+    <h2><span class="num">1</span>Snapshot</h2>
+    <div class="snap">
+      <div class="snap-card">
+        <p class="label">The problem</p>
+        <p>Leaving the fund meant a paper form with 10+ sections, shown to everyone whatever their reason. Nobody could see where a request was.</p>
+      </div>
+      <div class="snap-card">
+        <p class="label">What I did</p>
+        <p>Proposed and designed a step-by-step form that only asks what applies to you, plus e-Signature and status tracking for 3 roles.</p>
+      </div>
+      <div class="snap-card is-out">
+        <p class="label">Outcome</p>
+        <p>Shipped to production. The whole process now runs in the app and on the web, with no paper handoff.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. KEY DECISIONS -->
+  <section class="case-sec" id="decisions">
+    <h2><span class="num">2</span>Key decisions</h2>
+    <div class="stops">
+
+      <article class="stop" id="step-by-step" data-stop="Step by step">
+        <div>
+          <p class="label">Stop 1 · Conditional form</p>
+          <h3>Fewer decisions, not just fewer steps</h3>
+          <p>The client’s first draft put every paper section on one screen. I proposed a step-by-step form: pick your reason first, then see only the fields for that case.</p>
+          <ul>
+            <li>22 termination cases: 8 started by the employee, 14 by the employer</li>
+            <li>Payment options and required documents change with each case</li>
+            <li>The same data is collected, with far less to read</li>
+          </ul>
+        </div>
+        <figure class="shot">
+          <img src="../images/Detail-work/02_Eastspring-Detail-Design-Flow-Employee-01.png" alt="Employee termination form and request history screens" loading="lazy">
+          <figcaption>Employee: submit, then track the request</figcaption>
+        </figure>
+      </article>
+
+      <article class="stop" id="roles" data-stop="3 roles">
+        <div>
+          <p class="label">Stop 2 · One flow, three roles</p>
+          <h3>Each role gets the screen that fits its job</h3>
+          <ul>
+            <li><b>Employee</b> on mobile: submit from anywhere</li>
+            <li><b>Employer / HR</b> on web: review many requests at once</li>
+            <li><b>Fund committee</b> on web and mobile: approve on site or remotely</li>
+          </ul>
+          <p class="mine">All three share one design system. Layout density changes by platform, the visual language stays the same.</p>
+        </div>
+        <figure class="shot">
+          <img src="../images/Detail-work/02_Eastspring-Detail-Gallery-01.png" alt="Employer web form and employee mobile form" loading="lazy">
+          <figcaption>Employer on web, employee on mobile</figcaption>
+        </figure>
+      </article>
+
+      <article class="stop" id="e-signature" data-stop="e-Signature">
+        <div>
+          <p class="label">Stop 3 · e-Signature</p>
+          <h3>Sign in the app instead of on paper</h3>
+          <p>Paper signatures were the last reason to print. I added in-app signing, with validation before a request moves to the next role.</p>
+          <p class="mine">Each step sends an email, so every role knows when it is their turn.</p>
+        </div>
+        <figure class="shot">
+          <img src="../images/Detail-work/02_Eastspring-Detail-Ideate-Flow-e_sign.png" alt="e-Signature bottom sheet, empty and signed" loading="lazy">
+          <figcaption>e-Signature, empty → signed</figcaption>
+        </figure>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- 3. BEHIND THE SCENES -->
+  <section class="case-sec" id="behind">
+    <h2><span class="num">3</span>Behind the scenes</h2>
+
+    <details class="acc">
+      <summary>How we mapped the old process</summary>
+      <div class="acc-body">
+        <p>With the BA, PM and stakeholders, I mapped the paper process end to end and noted where each handoff broke: messy handwriting, missing data, and no way to check status.</p>
+        <p class="quote">The form failed not because users didn’t know the rules, but because it made everyone read all of them.</p>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary>Edge cases in the approval flow</summary>
+      <div class="acc-body">
+        <ul>
+          <li>Rejected at any step, with an email to the member</li>
+          <li>HR edits and resubmits, or cancels the request</li>
+          <li>Several committee members; the request completes when the last one approves</li>
+        </ul>
+        <figure class="shot">
+          <img src="../images/Detail-work/02_Eastspring-Detail-Design-Flow-Employer.png" alt="Employer approval screens" loading="lazy">
+          <figcaption>Employer / HR approval</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="../images/Detail-work/02_Eastspring-Detail-Design-Flow-FC.png" alt="Fund committee approval screens" loading="lazy">
+          <figcaption>Fund committee approval</figcaption>
+        </figure>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary>Testing and handoff</summary>
+      <div class="acc-body">
+        <p>Prototype tests with the internal team and the client led to clearer copy and a better step order. The step-by-step version got a positive response.</p>
+        <p>Fund termination rules are legally complex, so I checked the logic with the BA and developers throughout. I also wrote the user manual and kept the design system up to date.</p>
+      </div>
+    </details>
+  </section>
+
+  <!-- 4. REFLECTION -->
+  <section class="case-sec" id="reflection" data-stop="Reflection">
+    <h2><span class="num">4</span>Reflection</h2>
+    <p class="reflect">This project moved me from designing screens to designing a system for several roles. The clearest deliverable isn’t always the prettiest one; it’s the one that survives real system constraints.</p>
+  </section>
+
+  <!-- 5. NEXT -->
+  <section class="case-sec">
+    <h2><span class="num">5</span>Next destination</h2>
+    <div class="next">
+      <a href="principal.html"><span class="label">Previous trip</span><br>← Principal TH</a>
+      <a class="to" href="sumeeper.html"><span class="label">Next trip</span><br>Sumeeper →</a>
+    </div>
+  </section>
+</main>
+
+<nav class="itin" id="itin" aria-label="Page progress">
+  <div class="itin-track">
+    <div class="itin-line" aria-hidden="true"><div class="itin-fill" id="itinFill"></div></div>
+    <span class="itin-plane" id="itinPlane" aria-hidden="true">✈</span>
+    <div class="itin-stops" id="itinStops"></div>
+  </div>
+  <button class="itin-top" id="itinTop" aria-label="Back to top">↑</button>
+</nav>
+
+<script src="../js/itinerary.js"></script>
+<script src="../js/case.js"></script>
+</body>
+</html>

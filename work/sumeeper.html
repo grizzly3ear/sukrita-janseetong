@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sumeeper — Case study · Sukrita "TA" Janseetong</title>
+<meta name="description" content="Game UX/UI for Sumeeper: HUD, combat UI and onboarding, iterated across 7 event booths with 100+ players.">
+<link rel="preload" href="../fonts/LINESeedSansTH_Rg.otf" as="font" type="font/otf" crossorigin>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/case.css">
+</head>
+<body>
+
+<header class="nav">
+  <a class="logo" href="../index.html" aria-label="Home">TA<span>.</span></a>
+  <nav class="nav-links" aria-label="Main">
+    <a href="../index.html#work">Work</a>
+    <a href="../index.html#about">About</a>
+  </nav>
+  <a class="btn btn-ink" href="../index.html#contact">Say hi</a>
+</header>
+
+<main class="case">
+  <a class="back" href="../index.html#work">← Back to work</a>
+
+  <!-- TICKET HEADER -->
+  <section id="overview" data-stop="Overview">
+    <div class="case-ticket">
+      <div class="case-ticket-main">
+        <p class="label">Game · Case 03</p>
+        <h1>Sumeeper</h1>
+        <p class="case-intro">A roguelike twist on Minesweeper by MeDream Studio. Numbers show the total level of nearby monsters, and a wrong click starts a fight instead of ending the game. I design the player-facing UI.</p>
+        <div class="meta">
+          <div><p class="label">Role</p><p>Game UX/UI Designer</p></div>
+          <div><p class="label">Platform</p><p>PC · Mobile</p></div>
+          <div><p class="label">Timeline</p><p>2025 – now</p></div>
+          <div><p class="label">Status</p><p><span class="pill">On Steam · 2027</span></p></div>
+        </div>
+      </div>
+      <div class="case-ticket-stub" aria-hidden="true">TRIP 03</div>
+    </div>
+    <figure class="case-hero">
+      <img src="../images/Detail-work/03_HUD_0.png" alt="Sumeeper on PC with the trimmed HUD: only HP and Stamina at the bottom left">
+    </figure>
+    <a class="steam-card" href="https://store.steampowered.com/app/4744210" target="_blank" rel="noopener">
+      <div class="steam-img"><img src="../images/STEAM%20Page.png" alt="Sumeeper store page on Steam" loading="lazy"></div>
+      <div class="steam-text">
+        <p class="label">Now on Steam</p>
+        <p class="steam-title">Wishlist Sumeeper</p>
+        <p>Coming 2027 on PC.</p>
+      </div>
+      <span class="btn btn-ink steam-btn">Open Steam page <span class="arr" aria-hidden="true">→</span></span>
+    </a>
+  </section>
+
+  <!-- 1. SNAPSHOT -->
+  <section class="case-sec" id="snapshot" data-stop="Snapshot">
+    <h2><span class="num">1</span>Snapshot</h2>
+    <div class="snap">
+      <div class="snap-card">
+        <p class="label">The problem</p>
+        <p>The rules look like Minesweeper but work differently. At our first booth, most players got stuck on what the numbers meant.</p>
+      </div>
+      <div class="snap-card">
+        <p class="label">What I did</p>
+        <p>Designed the HUD, combat UI and onboarding, and reworked them after every booth. Game mechanics are designed by the whole team.</p>
+      </div>
+      <div class="snap-card is-out">
+        <p class="label">Outcome</p>
+        <p>Tested at 7 events with 100+ players. DEPA Best Technical Award 2026. Steam page live, release in 2027.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. KEY DECISIONS -->
+  <section class="case-sec" id="decisions">
+    <h2><span class="num">2</span>Key decisions</h2>
+    <div class="stops">
+
+      <article class="stop" id="hud" data-stop="HUD">
+        <div>
+          <p class="label">Stop 1 · HUD</p>
+          <h3>Keep the board clear, group what you need</h3>
+          <p>Character stats sit together in the bottom-left; money, pause and cooking go to the corners. The board in the middle stays free for thinking.</p>
+          <ul>
+            <li>After booth 5, the HUD took too much space</li>
+            <li>I cut the bottom bar to HP and stamina only</li>
+            <li>ATK, SPD and DEF moved to the pre-combat screen</li>
+            <li>Dropped the wood frame for a cleaner look</li>
+          </ul>
+        </div>
+        <div class="shots">
+          <figure class="shot">
+            <img src="../images/Detail-work/03_Sumeeper-Detail-Gallery-PC-HUD-open%20tile_old.png" alt="Old PC HUD: a wood-frame panel at the bottom left with HP, stamina, ATK, SPD and DEF" loading="lazy">
+            <figcaption>Before: wood frame, every stat on screen</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="../images/Detail-work/03_Sumeeper_04.png" alt="Sumeeper board on PC with the trimmed HUD" loading="lazy">
+            <figcaption>After: only HP and Stamina</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <article class="stop" id="combat" data-stop="Combat">
+        <div>
+          <p class="label">Stop 2 · Combat UI, 3 versions</p>
+          <h3>From a forced popup to a real choice</h3>
+          <ul>
+            <li><b>v1</b> (booths 1–3): a popup forced a fight when a tile showed a monster</li>
+            <li><b>v2</b> (booths 4–5): a pre-combat screen to fight or flee, using all 6 weapons</li>
+            <li><b>v3</b> (booths 6–7): pick 3 of your weapons before the fight</li>
+          </ul>
+          <p class="mine">Why 3: choosing a small loadout makes players read the monster and plan a counter, instead of just pressing attack.</p>
+        </div>
+        <div class="shots">
+          <figure class="shot">
+            <img src="../images/Detail-work/03_Sumeeper-Detail-Design-PC-Combat_old.png" alt="Combat v1 on PC: a popup band where the fight plays out" loading="lazy">
+            <figcaption>v1: a popup forces the fight</figcaption>
+          </figure>
+          <div class="shots pair">
+            <figure class="shot tall">
+              <img src="../images/Detail-work/03_Sumeeper-Detail-Design-Mobile-Combat_old.jpg" alt="Combat v2 on mobile: a pre-combat screen with Retreat and Attack buttons" loading="lazy">
+              <figcaption>v2: fight or flee</figcaption>
+            </figure>
+            <figure class="shot tall">
+              <img src="../images/Detail-work/03_Sumeeper_Combat_Mobile.png" alt="Combat v3 on mobile: the fight plays out with the weapons the player picked" loading="lazy">
+              <figcaption>v3: fight with the 3 weapons you picked</figcaption>
+            </figure>
+          </div>
+        </div>
+      </article>
+
+      <article class="stop" id="onboarding" data-stop="Onboarding">
+        <div>
+          <p class="label">Stop 3 · Onboarding</p>
+          <h3>Teach the new rules in the right order</h3>
+          <p>I decided what the tutorial teaches first and in what order, then checked it with our game designer and developers.</p>
+          <ul>
+            <li>Booth 7: players finished the tutorial on their own</li>
+            <li>They still stumbled on game words, so I added tooltips</li>
+            <li>Hover on PC; tap or long-press on mobile</li>
+            <li>As a team, we added Safe Points after booth 1: tiles that never hide a monster, so new players get a safe start</li>
+          </ul>
+        </div>
+        <div class="shots pair">
+          <figure class="shot tall">
+            <img src="../images/Detail-work/03_Sumeeper_Tutorial_mobile.png" alt="Tutorial on mobile: the chef character explains that safe tiles glow green" loading="lazy">
+            <figcaption>Tutorial: safe tiles glow green</figcaption>
+          </figure>
+          <figure class="shot tall">
+            <img src="../images/Detail-work/03_Sumeeper_Tooltip_Mobile.png" alt="Item picker on mobile with a tooltip explaining the game term 'when combat starts'" loading="lazy">
+            <figcaption>Tooltip: tap a game word to see what it means</figcaption>
+          </figure>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- 3. BEHIND THE SCENES -->
+  <section class="case-sec" id="behind">
+    <h2><span class="num">3</span>Behind the scenes</h2>
+
+    <details class="acc">
+      <summary>7 booths, one loop: test, fix, test again</summary>
+      <div class="acc-body">
+        <div class="booth">
+          <p><b>1 · Game Festival #3:</b> most players got stuck on the new number rule</p>
+          <div class="booth-pics"><img src="../images/booths/booth-01-1.jpg" alt="Game Festival #3 booth" loading="lazy"><img src="../images/booths/booth-01-2.jpg" alt="Game Festival #3 booth, players" loading="lazy"></div>
+        </div>
+        <div class="booth">
+          <p><b>2 · TIGS 2025:</b> clearer buttons, icons and animation; returning players saw the difference</p>
+          <div class="booth-pics"><img src="../images/booths/booth-02-1.jpg" alt="TIGS 2025 booth" loading="lazy"><img src="../images/booths/booth-02-2.jpg" alt="TIGS 2025 booth, players" loading="lazy"></div>
+        </div>
+        <div class="booth">
+          <p><b>3 · Thailand Digital Content 2026:</b> during depa training, we expanded to PC and mobile</p>
+          <div class="booth-pics"><img src="../images/booths/booth-03-1.jpg" alt="Thailand Digital Content 2026 booth" loading="lazy"><img src="../images/booths/booth-03-2.jpg" alt="Thailand Digital Content 2026 booth, players" loading="lazy"></div>
+        </div>
+        <div class="booth">
+          <p><b>4 · Play Nation Craft and Play 2026:</b> first PC + mobile build; strong response</p>
+          <div class="booth-pics"><img src="../images/booths/booth-04-1.jpg" alt="Play Nation Craft and Play 2026 booth" loading="lazy"><img src="../images/booths/booth-04-2.jpg" alt="Play Nation Craft and Play 2026 booth, players" loading="lazy"></div>
+        </div>
+        <div class="booth">
+          <p><b>5 · Thai Game Festival 2026:</b> new combat; some players missed its purpose</p>
+          <div class="booth-pics"><img src="../images/booths/booth-05-1.jpg" alt="Thai Game Festival 2026 booth" loading="lazy"><img src="../images/booths/booth-05-2.jpg" alt="Thai Game Festival 2026 booth, players" loading="lazy"></div>
+        </div>
+        <div class="booth">
+          <p><b>6 · Demiduck 2026:</b> trimmed HUD; players completed the new task</p>
+          <div class="booth-pics"><img src="../images/booths/booth-06-1.jpg" alt="Demiduck 2026 booth" loading="lazy"><img src="../images/booths/booth-06-2.jpg" alt="Demiduck 2026 booth, players" loading="lazy"></div>
+        </div>
+        <div class="booth">
+          <p><b>7 · Gamescom asia x Thailand Game Show 2026:</b> B2B and B2C zones; new tutorial, purchase interest</p>
+          <div class="booth-pics"><img src="../images/booths/booth-07-1.jpg" alt="Gamescom asia x Thailand Game Show 2026 booth" loading="lazy"><img src="../images/booths/booth-07-2.jpg" alt="Gamescom asia x Thailand Game Show 2026 booth, players" loading="lazy"></div>
+        </div>
+      </div>
+    </details>
+
+  </section>
+
+  <!-- 4. REFLECTION -->
+  <section class="case-sec" id="reflection" data-stop="Reflection">
+    <h2><span class="num">4</span>Reflection</h2>
+    <p class="reflect">What we think is obvious rarely survives a real player. Watching someone get stuck on something we thought was clear taught me more than any review round.</p>
+  </section>
+
+  <!-- 5. NEXT -->
+  <section class="case-sec">
+    <h2><span class="num">5</span>Next destination</h2>
+    <div class="next">
+      <a href="eastspring.html"><span class="label">Previous trip</span><br>← Eastspring M Choice</a>
+      <a class="to" href="tonson.html"><span class="label">Next trip</span><br>Tonson LINE OA + CRM →</a>
+    </div>
+  </section>
+</main>
+
+<nav class="itin" id="itin" aria-label="Page progress">
+  <div class="itin-track">
+    <div class="itin-line" aria-hidden="true"><div class="itin-fill" id="itinFill"></div></div>
+    <span class="itin-plane" id="itinPlane" aria-hidden="true">✈</span>
+    <div class="itin-stops" id="itinStops"></div>
+  </div>
+  <button class="itin-top" id="itinTop" aria-label="Back to top">↑</button>
+</nav>
+
+<script src="../js/itinerary.js"></script>
+<script src="../js/case.js"></script>
+</body>
+</html>
