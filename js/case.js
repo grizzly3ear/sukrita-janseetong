@@ -11,7 +11,7 @@
     setTimeout(() => { lb.classList.remove('is-closing'); lb.close(); }, 160);
   };
 
-  document.querySelectorAll('.case-hero img, .shot img, .booth-pics img').forEach(img => {
+  document.querySelectorAll('.case-hero img, .shot img, .booth-pics img, .polaroid img').forEach(img => {
     img.tabIndex = 0;
     const open = () => { big.src = img.src; big.alt = img.alt; lb.showModal(); };
     img.addEventListener('click', open);

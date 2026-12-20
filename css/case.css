@@ -61,21 +61,6 @@
 .next a:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--ink)}
 .next .to{text-align:right}
 
-/* lightbox */
-.lb{position:fixed;inset:0;margin:auto;width:fit-content;height:fit-content;max-width:96vw;max-height:94vh;border:0;padding:0;background:transparent;overflow:visible}
-.lb::backdrop{background:rgba(20,18,26,.85)}
-.lb-frame{position:relative;margin:0}
-.lb img{display:block;max-width:94vw;max-height:90vh;border-radius:10px;background:#fff}
-.lb-close{position:absolute;top:-14px;right:-14px;width:40px;height:40px;border-radius:50%;border:var(--line);background:var(--yellow);color:var(--ink);font-size:1.5rem;line-height:1;font-weight:700;cursor:pointer;box-shadow:3px 3px 0 var(--ink);transition:transform .15s,box-shadow .15s}
-.lb-close:hover{transform:rotate(90deg)}
-.lb-close:active{transform:rotate(90deg) scale(.9);box-shadow:1px 1px 0 var(--ink)}
-.lb[open]{animation:lb-in .2s ease-out}
-.lb[open]::backdrop{animation:fade-in .2s ease-out}
-.lb.is-closing{animation:lb-out .16s ease-in forwards}
-@keyframes lb-in{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
-@keyframes lb-out{to{opacity:0;transform:scale(.96)}}
-@keyframes fade-in{from{opacity:0}}
-@media (max-width:480px){.lb-close{top:8px;right:8px}}
 
 @media (max-width:760px){
   .meta,.snap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
