@@ -47,7 +47,7 @@ h2{font-size:clamp(2rem,4vw,3rem)}
 .kicker{font-weight:700;color:var(--pink);margin-bottom:.75rem}
 .hero h1{font-size:clamp(2.4rem,5.4vw,4.4rem)}
 mark.hl-blue{display:inline-block;background:var(--blue);color:#fff;padding:.04em .2em .1em;border-radius:.2em;line-height:.95;vertical-align:baseline}
-.rotator{position:relative;overflow:hidden;vertical-align:bottom;transition:width .45s cubic-bezier(.2,.8,.2,1)}
+.rotator{position:relative;clip-path:inset(0 round .2em);vertical-align:baseline;transition:width .45s cubic-bezier(.2,.8,.2,1)}
 .rot-word{display:inline-block;white-space:nowrap}
 .rot-word.is-out{animation:rotOut .4s cubic-bezier(.5,0,.75,0) forwards}
 .rot-word.is-in{animation:rotIn .5s cubic-bezier(.2,.8,.2,1.15)}
