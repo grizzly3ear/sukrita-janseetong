@@ -25,12 +25,13 @@ const WORK = [
     line:'Bilingual B2B site, built with Claude Code.', badge:'AI-assisted · Freelance' },
   { name:'Used-truck sales website', cat:'ai', ph:'Coming soon',
     line:'UX/UI and product owner, built with Claude Code.', badge:'AI-assisted · Freelance' },
-  { name:'Government infographic', cat:'visual', ph:'Visual work',
-    line:'Information design for a public agency.', badge:'Visual' },
+  { num:'07', name:'GovERP print set', cat:'visual',
+    cover:'images/cover-work/GovERP-cover.jpg',
+    line:'Poster, brochure and backdrop for a government ERP platform.', badge:'Visual' },
 ];
 
 // cases moved to the new layout get their own page; the rest still open in legacy.html
-const NEW_CASES = { '01':'work/principal.html', '02':'work/eastspring.html', '04':'work/sumeeper.html', '03':'work/tonson.html', '05':'work/openedu.html', '06':'work/jumsup.html' };
+const NEW_CASES = { '01':'work/principal.html', '02':'work/eastspring.html', '04':'work/sumeeper.html', '03':'work/tonson.html', '05':'work/openedu.html', '06':'work/jumsup.html', '07':'work/graphic.html' };
 const caseUrl = w => w.num ? (NEW_CASES[w.num] || `legacy.html#work/${w.num}`) : null;
 
 function renderWork(){
