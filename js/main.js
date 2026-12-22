@@ -41,7 +41,7 @@ function renderWork(){
     <a class="wt" href="${caseUrl(w)}" data-cat="${w.cat}">
       <img class="wt-cover" src="${w.cover}" alt="${w.name} cover" loading="lazy">
       <div class="wt-body">
-        <p class="label">${w.cat} · ${w.num}</p>
+        <p class="label">${w.cat}</p>
         <p class="wt-name">${w.name}</p>
         <p class="wt-line">${w.line}</p>
         <div class="wt-badges">
