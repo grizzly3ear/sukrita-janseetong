@@ -2,7 +2,7 @@
 const WORK = [
   { num:'01', name:'Principal TH', cat:'fintech', featured:true, color:'var(--blue)',
     cover:'images/cover-work/Principal-cover.png',
-    line:'Redesigned most of a live provident-fund app — onboarding, PIN, home and transactions.',
+    line:'Redesigned most of a live investment app: onboarding, PIN, home and transactions.',
     badges:['Fintech','Mobile app','Live'] },
   { num:'02', name:'Eastspring M Choice', cat:'fintech', featured:true, color:'var(--blue)',
     cover:'images/cover-work/Eastspring-cover.png',
