@@ -248,7 +248,24 @@ function setupTrolley(){
   layout();
 }
 
+function setupBag(){
+  const bag = document.getElementById('heroBag'), say = document.getElementById('bagSay');
+  if (!bag) return;
+  const items = [...bag.querySelectorAll('.bag-item')];
+  const show = it => {
+    items.forEach(x => x.classList.toggle('is-out', x === it));
+    say.textContent = it.dataset.say;
+  };
+  items.forEach(it => {
+    it.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') show(it); });
+    it.addEventListener('focus', () => show(it));
+    it.addEventListener('click', () => show(it));
+    it.addEventListener('keydown', e => { if (e.key === ' ' || (e.key === 'Enter' && it.tagName !== 'a')){ e.preventDefault(); show(it); } });
+  });
+}
+
 renderWork();
+setupBag();
 setupTrolley();
 setupRotator();
 setupFilter();
