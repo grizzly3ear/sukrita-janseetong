@@ -41,9 +41,14 @@ h2{font-size:clamp(2rem,4vw,3rem)}
 
 /* ── HERO ── */
 .hero{position:relative;max-width:var(--max);margin:0 auto;padding:clamp(2rem,6vw,4.5rem) clamp(1rem,4vw,2.5rem) 3rem;display:grid;grid-template-columns:1.25fr 1fr;gap:2rem;align-items:center;min-height:calc(100vh - 64px)}
+main{overflow-x:clip}
 .blob{position:absolute;z-index:-1;pointer-events:none}
 .blob-lime{width:340px;height:340px;border-radius:50%;background:var(--lime);right:-80px;top:-40px}
 .blob-yellow{width:180px;height:180px;border-radius:36px;background:var(--yellow);left:-70px;bottom:40px;transform:rotate(18deg)}
+.blob-lime{animation:blobDrift 16s ease-in-out infinite alternate}
+.blob-yellow{animation:blobSpin 28s linear infinite}
+@keyframes blobDrift{from{transform:translate(0,0)}50%{transform:translate(-46px,30px)}to{transform:translate(-12px,64px)}}
+@keyframes blobSpin{from{transform:rotate(18deg)}to{transform:rotate(378deg)}}
 .kicker{font-weight:700;color:var(--pink);margin-bottom:.75rem}
 .hero h1{font-size:clamp(2.4rem,5.4vw,4.4rem)}
 mark.hl-blue{display:inline-block;background:var(--blue);color:#fff;padding:.04em .2em .1em;border-radius:.2em;line-height:.95;vertical-align:baseline}
@@ -130,12 +135,16 @@ a.st:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--ink)}
 .board{background:var(--ink);color:var(--yellow);border-radius:var(--r);padding:1rem 1.1rem;font-family:ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;font-size:.82rem;overflow-x:auto}
 .board-head{display:flex;justify-content:space-between;color:#fff;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:.6rem}
 .board-row{display:grid;grid-template-columns:1.3fr 1.35fr .7fr .75fr;gap:.6rem;padding:.45rem 0;border-top:1px solid #34313d;min-width:480px}
+.flow{overflow:hidden;white-space:nowrap;min-width:0}
+.flow-track{display:inline-block;animation:boardFlow var(--flow-time,10s) linear infinite}
+.flow-track>span{display:inline-block;padding-right:3ch}
+@keyframes boardFlow{to{transform:translateX(-50%)}}
 .board-cols{color:#8d8899;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;border-top:0}
 .st-now{color:var(--lime)}
 .st-from{color:var(--pink)}
 
 /* ── MOMENTS ── */
-.polaroids{display:flex;flex-wrap:nowrap;align-items:flex-start;justify-content:safe center;gap:1.25rem;margin-top:2rem;padding:18px 12px 14px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:thin}
+.polaroids{scroll-padding-inline:12px;display:flex;flex-wrap:nowrap;align-items:flex-start;justify-content:safe center;gap:1.25rem;margin-top:2rem;padding:18px 12px 14px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:thin}
 .polaroid{width:200px;background:#fff;padding:.6rem .6rem 0;border:1px solid #ddd5c5;box-shadow:0 2px 0 rgba(20,18,26,.08);transform:rotate(var(--r));transition:transform .25s;position:relative}
 .polaroid::before{content:'';position:absolute;top:-10px;left:50%;width:70px;height:20px;margin-left:-35px;background:var(--yellow);opacity:.85;transform:rotate(-3deg)}
 .polaroid:hover{transform:rotate(0) scale(1.06);z-index:2}
@@ -145,6 +154,19 @@ a.st:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--ink)}
 .polaroid.wide{flex-basis:260px}
 .polaroid.wide img{aspect-ratio:1.41;object-fit:contain;background:#fff}
 .polaroid figcaption{text-align:center;font-weight:700;font-size:.85rem;padding:.6rem 0 .8rem}
+/* suitcase slider: drag it to roll through the photos (replaces the scrollbar when JS runs) */
+.polaroids.has-trolley{scrollbar-width:none}
+.polaroids.has-trolley::-webkit-scrollbar{display:none}
+.trolley{position:relative;height:78px;margin-top:.5rem;cursor:pointer;touch-action:pan-y}
+.trolley[hidden]{display:none}
+.trolley-road{position:absolute;left:0;right:0;bottom:2px;border-top:2px dashed var(--ink)}
+.trolley-done{position:absolute;left:0;top:-3px;width:0;height:4px;border-radius:2px;background:var(--blue)}
+.trolley-case{position:absolute;left:0;bottom:2px;width:56px;height:72px;cursor:grab;touch-action:pan-y;user-select:none}
+.trolley-case svg{display:block;transform-origin:50% 92%;transition:transform .25s ease-out}
+.trolley-case:hover svg{transform:rotate(-5deg)}
+.trolley-case.is-rolling svg{transform:rotate(var(--tilt,0deg))}
+.trolley-case.is-held{cursor:grabbing}
+.trolley .wheel{transform-box:fill-box;transform-origin:center;transform:rotate(var(--spin,0deg))}
 
 /* ── CONTACT ── */
 .contact{background:var(--blue);color:#fff;padding:clamp(3.5rem,8vw,6rem) clamp(1rem,4vw,2.5rem) 6rem;text-align:center}
@@ -178,6 +200,13 @@ a.st:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--ink)}
 }
 @media (max-width:560px){
   .nav-links{display:none}
+  .ticket-main{gap:.7rem;padding:.8rem .7rem;min-width:0}
+  .ticket-info{min-width:0}
+  .passport-photo{flex-basis:60px;height:78px}
+  .ticket-name{font-size:1.15rem}
+  .ticket-route{gap:.35rem;font-size:.8rem}
+  .ticket-info .label{font-size:.62rem;letter-spacing:.06em}
+  .ticket-stub{flex-basis:70px;padding:0 .3rem;font-size:.8rem}
   .proof{grid-template-columns:1fr}
   .itin-stop span{display:none}
   .polaroids{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-1rem;padding-inline:1rem}
@@ -186,6 +215,7 @@ a.st:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--ink)}
 }
 @media (prefers-reduced-motion:reduce){
   *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+  .flow{white-space:normal}
 }
 
 /* ── MICRO ANIMATIONS: every clickable thing answers on hover, press and focus ── */

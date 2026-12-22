@@ -112,6 +112,23 @@ function setupTicket(){
 }
 
 /* ── DEPARTURES BOARD: flip-in text when visible ── */
+// board text that is too long for its cell runs to the left, like a real departures board
+function flowText(cell, text){
+  const fit = () => {
+    cell.textContent = text;
+    if (cell.scrollWidth <= cell.clientWidth) return;
+    const track = document.createElement('span');
+    track.className = 'flow-track';
+    track.innerHTML = '<span></span><span aria-hidden="true"></span>';
+    [...track.children].forEach(s => s.textContent = text);
+    track.style.setProperty('--flow-time', text.length * .3 + 's');
+    cell.replaceChildren(track);
+  };
+  fit();
+  let w = cell.clientWidth;
+  addEventListener('resize', () => { if (cell.clientWidth !== w){ w = cell.clientWidth; fit(); } });
+}
+
 function setupBoard(){
   const clock = document.getElementById('boardClock');
   const tick = () => clock.textContent = new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Bangkok'}) + ' BKK';
@@ -127,7 +144,7 @@ function setupBoard(){
       n++;
       c.textContent = n>=steps ? finals[i]
         : finals[i].replace(/[^\s·–]/g, ()=>chars[Math.random()*chars.length|0]);
-      if (n>=steps) clearInterval(t);
+      if (n>=steps){ clearInterval(t); if (c.classList.contains('flow')) flowText(c, finals[i]); }
     }, 45);
   });
   new IntersectionObserver((es,o)=>{ if (es[0].isIntersecting){ run(); o.disconnect(); } },{threshold:.4})
@@ -171,7 +188,68 @@ function setupRotator(){
   }, 2400);
 }
 
+function setupTrolley(){
+  const row = document.getElementById('polaroids'), bar = document.getElementById('trolley');
+  if (!row || !bar) return;
+  const bag = bar.querySelector('.trolley-case'), done = bar.querySelector('.trolley-done');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const max = () => row.scrollWidth - row.clientWidth;
+  const road = () => bar.clientWidth - bag.offsetWidth;
+  let lastX = 0, rest, grab = null;
+
+  const draw = () => {
+    const p = max() > 0 ? Math.min(1, Math.max(0, row.scrollLeft / max())) : 0;
+    const x = p * road();
+    bag.style.left = x + 'px';
+    done.style.width = x + 'px';
+    bag.setAttribute('aria-valuenow', Math.round(p * 100));
+    if (!calm && x !== lastX){
+      bag.style.setProperty('--spin', x / 5 + 'rad');
+      bag.style.setProperty('--tilt', Math.max(-14, Math.min(14, (x - lastX) * 1.5)) + 'deg');
+      bag.classList.add('is-rolling');
+      clearTimeout(rest);
+      rest = setTimeout(() => bag.classList.remove('is-rolling'), 120);
+    }
+    lastX = x;
+  };
+  const layout = () => {
+    const on = max() > 4;
+    bar.hidden = !on;
+    row.classList.toggle('has-trolley', on);
+    if (on) draw();
+  };
+  const free = () => { row.style.scrollSnapType = 'none'; };   // no snapping while the suitcase drives
+  const moveTo = clientX => {
+    if (road() <= 0) return;
+    row.scrollLeft = (clientX - bar.getBoundingClientRect().left - grab) / road() * max();
+  };
+
+  bar.addEventListener('pointerdown', e => {
+    if (e.button) return;
+    const onBag = bag.contains(e.target);
+    grab = onBag ? e.clientX - bag.getBoundingClientRect().left : bag.offsetWidth / 2;
+    free(); bar.setPointerCapture(e.pointerId); bag.classList.add('is-held');
+    if (!onBag) moveTo(e.clientX);
+  });
+  bar.addEventListener('pointermove', e => { if (grab !== null) moveTo(e.clientX); });
+  const drop = () => { grab = null; bag.classList.remove('is-held'); };
+  bar.addEventListener('pointerup', drop);
+  bar.addEventListener('pointercancel', drop);
+  bag.addEventListener('keydown', e => {
+    const step = { ArrowRight:210, ArrowUp:210, ArrowLeft:-210, ArrowDown:-210, PageUp:row.clientWidth, PageDown:-row.clientWidth }[e.key];
+    const to = e.key === 'Home' ? 0 : e.key === 'End' ? max() : step ? row.scrollLeft + step : null;
+    if (to === null) return;
+    e.preventDefault(); free();
+    row.scrollTo({ left: to, behavior: calm ? 'auto' : 'smooth' });
+  });
+  row.addEventListener('touchstart', () => { row.style.scrollSnapType = ''; }, { passive:true });
+  row.addEventListener('scroll', draw, { passive:true });
+  new ResizeObserver(layout).observe(row);
+  layout();
+}
+
 renderWork();
+setupTrolley();
 setupRotator();
 setupFilter();
 setupTicket();
