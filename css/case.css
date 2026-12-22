@@ -28,9 +28,9 @@
 
 /* key decisions as trip stops */
 .stops{position:relative;padding-left:2rem}
-.stops::before{content:'';position:absolute;left:.55rem;top:.6rem;bottom:.6rem;border-left:2px dashed var(--blue)}
+.stops::before{content:'';position:absolute;left:9px;top:.6rem;bottom:.6rem;border-left:2px dashed var(--blue)}
 .stop{position:relative;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:1.5rem;align-items:start;padding-bottom:3rem}
-.stop::before{content:'';position:absolute;left:-1.85rem;top:.45rem;width:14px;height:14px;border-radius:50%;background:var(--pink);border:2px solid var(--ink)}
+.stop::before{content:'';position:absolute;box-sizing:border-box;left:calc(-2rem + 2px);top:1px;width:16px;height:16px;border-radius:50%;background:var(--pink);border:2px solid var(--ink)}
 .stop h3{font-size:1.35rem;line-height:1.25;margin:.15rem 0 .6rem}
 .stop ul{padding-left:1.1rem;margin-top:.6rem;color:var(--muted)}
 .stop li{margin:.2rem 0}

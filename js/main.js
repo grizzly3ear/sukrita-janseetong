@@ -84,30 +84,39 @@ function setupFilter(){
 function setupTicket(){
   const stub = document.getElementById('ticketStub');
   const hint = document.getElementById('tearHint');
-  let startX = null, dx = 0, torn = false;
+  let from = null, pull = 0, torn = false;
 
   const tear = () => {
     if (torn) return; torn = true;
     stub.classList.add('torn');
-    stub.style.transform = 'translate(140px,320px) rotate(75deg)';
+    stub.style.transform = 'translate(30px,420px) rotate(38deg)';
     hint.textContent = 'Welcome aboard ✈';
     setTimeout(()=>document.getElementById('work').scrollIntoView({behavior:'smooth'}), 650);
   };
 
-  stub.addEventListener('pointerdown', e=>{ startX = e.clientX; dx = 0; stub.setPointerCapture(e.pointerId); });
-  stub.addEventListener('pointermove', e=>{
-    if (startX===null || torn) return;
-    dx = Math.max(0, e.clientX - startX);
-    stub.style.transform = `translate(${dx}px,${dx*.12}px) rotate(${dx/6}deg)`;
-    if (dx > 80) { startX = null; tear(); }
+  // pull it down (or sideways): it follows the finger, then comes off
+  stub.addEventListener('pointerdown', e=>{
+    if (torn) return;
+    from = { x:e.clientX, y:e.clientY }; pull = 0;
+    stub.classList.add('is-held'); stub.setPointerCapture(e.pointerId);
   });
-  stub.addEventListener('pointerup', ()=>{
-    if (startX===null) return;
-    startX = null;
-    if (dx < 6) { tear(); return; }
+  stub.addEventListener('pointermove', e=>{
+    if (!from || torn) return;
+    const dx = Math.max(-12, e.clientX - from.x), dy = Math.max(0, e.clientY - from.y);
+    pull = Math.hypot(Math.max(0, dx), dy);
+    stub.style.transform = `translate(${dx}px,${dy}px) rotate(${pull/7}deg)`;
+    if (pull > 60) { from = null; tear(); }
+  });
+  const letGo = tapped => {
+    stub.classList.remove('is-held');
+    if (!from) return;
+    from = null;
+    if (tapped && pull < 6) { tear(); return; }
     stub.style.transition = 'transform .3s'; stub.style.transform = '';
     setTimeout(()=>stub.style.transition='', 300);
-  });
+  };
+  stub.addEventListener('pointerup', ()=>letGo(true));
+  stub.addEventListener('pointercancel', ()=>letGo(false));
   stub.addEventListener('keydown', e=>{ if (e.key==='Enter'||e.key===' ') { e.preventDefault(); tear(); } });
 }
 

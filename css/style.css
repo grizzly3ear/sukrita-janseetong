@@ -181,17 +181,22 @@ a.st:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--ink)}
 .foot{margin-top:3rem;font-size:.8rem;opacity:.7}
 
 /* ── ITINERARY BAR ── */
-.itin{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;align-items:center;gap:1rem;height:52px;padding:0 clamp(1rem,4vw,2.5rem);background:var(--paper);border-top:var(--line);transform:translateY(100%);transition:transform .35s}
+.itin{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;align-items:center;gap:1rem;height:60px;padding:0 clamp(1rem,4vw,2.5rem);background:var(--paper);border-top:var(--line);transform:translateY(100%);transition:transform .35s}
 .itin.is-on{transform:none}
-.itin-track{position:relative;flex:1;height:100%}
-.itin-line{position:absolute;left:0;right:0;top:50%;border-top:2px dashed #c9c2b3}
+/* dots, line and plane all share one centre line, --y from the top; labels sit below it */
+.itin-track{--y:20px;position:relative;flex:1;height:100%;margin-inline:26px}
+.itin-line{position:absolute;left:7px;right:7px;top:calc(var(--y) - 1px);border-top:2px dashed #c9c2b3}
 .itin-fill{position:absolute;left:0;top:-2px;height:2px;width:0;background:var(--blue)}
-.itin-plane{position:absolute;top:50%;left:0;transform:translate(-50%,-55%);color:var(--pink);font-size:1.15rem;transition:left .1s linear;pointer-events:none}
-.itin-stops{position:absolute;inset:0;display:flex;justify-content:space-between;align-items:center}
-.itin-stop{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.7rem;font-weight:700;color:var(--muted);text-decoration:none;padding-top:14px}
-.itin-stop::before{content:'';position:absolute;top:50%;margin-top:-12px;width:10px;height:10px;border-radius:50%;border:2px solid var(--ink);background:var(--paper)}
+.itin-plane{position:absolute;z-index:1;top:var(--y);left:0;transform:translate(-50%,-50%);color:var(--pink);font-size:1.15rem;line-height:1;transition:left .1s linear;pointer-events:none}
+.itin-stops{position:absolute;inset:0;display:flex;justify-content:space-between}
+.itin-stop{position:relative;flex:0 0 14px;height:100%;font-size:.7rem;font-weight:700;line-height:1;color:var(--muted);text-decoration:none}
+.itin-stop::before{content:'';position:absolute;box-sizing:border-box;left:0;top:calc(var(--y) - 7px);width:14px;height:14px;border-radius:50%;border:2px solid var(--ink);background:var(--paper)}
+.itin-stop::after{content:'';position:absolute;inset:0 -13px}
+.itin-stop span{position:absolute;left:50%;top:calc(var(--y) + 15px);transform:translateX(-50%);white-space:nowrap}
 .itin-stop.is-done{color:var(--ink)}
 .itin-stop.is-done::before{background:var(--blue);border-color:var(--blue)}
+/* too many stops for the width: name only the one you are at */
+.itin.is-tight .itin-stop:not(.is-now) span{visibility:hidden}
 .itin-top{width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:700;font-size:1.35rem;line-height:1;display:grid;place-items:center;padding:0;flex:0 0 auto}
 
 /* ── RESPONSIVE ── */
@@ -199,12 +204,15 @@ a.st:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--ink)}
   .hero{grid-template-columns:minmax(0,1fr);min-height:auto}
   .hero-bag{max-width:420px}
   .about-grid{grid-template-columns:minmax(0,1fr)}
-  .wt{grid-template-columns:minmax(0,1fr)}
-  .wt-cover{border-right:0;border-bottom:var(--line)}
+  .wt{display:flex;flex-direction:column}
+  .wt-cover{flex:none;height:auto;aspect-ratio:16/10;border-right:0;border-bottom:2px dashed var(--ink)}
+  .wt-body{background:var(--paper)}
   .wt-stub{display:none}
 }
 @media (max-width:560px){
-  .nav-links{display:none}
+  .nav-links{margin-left:auto}
+  .nav-links a:not(.nav-resume),.nav-resume span{display:none}
+  .nav-resume{padding:.5rem 0}
   .ticket-main{gap:.7rem;padding:.8rem .7rem;min-width:0}
   .ticket-info{min-width:0}
   .passport-photo{flex-basis:60px;height:78px}
@@ -215,7 +223,9 @@ a.st:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--ink)}
   .bag-tag{font-size:.8rem;line-height:1.25}
   .bag-tag .label{font-size:.6rem;margin-bottom:0}
   .proof{grid-template-columns:1fr}
-  .itin-stop span{display:none}
+  .itin{gap:.6rem}
+  .itin-track{margin-inline:14px}
+  .itin-stop{font-size:.64rem}
   .polaroids{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-1rem;padding-inline:1rem}
   .polaroid{flex:0 0 62%;max-width:none;scroll-snap-align:center}
   .polaroid.wide{flex-basis:80%}
@@ -249,7 +259,10 @@ a.st:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--ink)}
 .wt:active,a.st:active,.next a:active{transform:translate(0,0);box-shadow:2px 2px 0 var(--ink);transition-duration:.08s}
 .wt:focus-visible,a.st:focus-visible,.next a:focus-visible{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--ink)}
 /* tear stub: wiggles to say "pull me" */
+.ticket-stub:not(.torn){animation:tug 4.5s ease-in-out 1.5s infinite}
 .ticket-stub:not(.torn):hover{animation:wiggle .6s ease}
+.ticket-stub.is-held{animation:none!important}
+@keyframes tug{0%,76%,100%{translate:0 0}84%{translate:0 9px}90%{translate:0 2px}95%{translate:0 6px}}
 @keyframes wiggle{20%{rotate:-3deg}40%{rotate:3deg}60%{rotate:-2deg}80%{rotate:1deg}}
 /* luggage tags swing, polaroids press */
 .tag:hover{animation:swing .5s ease}
