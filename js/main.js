@@ -11,7 +11,7 @@ const WORK = [
   { num:'04', name:'Sumeeper', cat:'game', featured:true, color:'var(--pink)',
     cover:'images/cover-work/Sumeeper-cover.png',
     line:'HUD, onboarding and combat UI, iterated across 7 event booths with 100+ players.',
-    badges:['Game','Mobile + PC'], award:'DEPA Best Technical Award 2026' },
+    badges:['Game','Mobile + PC'], award:'DEPA Best Game Technical Award 2026' },
   { num:'03', name:'Tonson LINE OA + CRM', cat:'commercial',
     cover:'images/cover-work/Tonson-cover.png',
     line:'LINE LIFF ordering for merchants and salesmen, plus an Admin CRM.' },
