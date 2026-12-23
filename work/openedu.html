@@ -54,7 +54,7 @@
     <div class="snap">
       <div class="snap-card">
         <p class="label">The problem</p>
-        <p>Several HR staff sorted and filtered one Google Sheet at the same time, so rows got shuffled or lost. With around 200 applicants, someone phoned each one to confirm an interview time.</p>
+        <p>Several HR staff sorted and filtered one Google Sheet at the same time, so rows got shuffled or lost. Staff also phoned applicants one by one to confirm interview times.</p>
       </div>
       <div class="snap-card">
         <p class="label">What I did</p>
@@ -75,17 +75,17 @@
       <article class="stop" id="replace" data-stop="One place">
         <div>
           <p class="label">Stop 1 · Replace, don’t patch</p>
-          <h3>The team wasn’t slow. The tool was.</h3>
+          <h3>One profile per applicant, not one shared sheet</h3>
           <p>We could have cleaned up the sheet with better columns and rules. But the root cause was many people editing one file with no locks. So we chose a back office where every applicant has their own profile.</p>
           <ul>
-            <li>One profile per applicant, with live status</li>
+            <li>Status updates live on each profile</li>
             <li>Entries lock while someone is editing, so nothing gets overwritten</li>
             <li>A 7-step progress bar shows where each project’s recruitment stands</li>
           </ul>
         </div>
         <figure class="shot">
-          <img src="../images/Detail-work/05_OpenEdu/05_OpenEdu-Detail-Design-UI%20Flow.png" alt="UI flow of the recruitment back office" loading="lazy">
-          <figcaption>UI flow of the back office</figcaption>
+          <img src="../images/Detail-work/05_OpenEdu/05_OpenEdu-main.png" alt="Project page with a 7-step progress bar, from scoring answers to the final interview list" loading="lazy">
+          <figcaption>Project page with the 7-step progress bar</figcaption>
         </figure>
       </article>
 
@@ -94,27 +94,32 @@
           <p class="label">Stop 2 · Email templates</p>
           <h3>Send the right email to everyone at once</h3>
           <p>HR typed each email by hand. I designed templates for the 3 rounds of recruitment, with tokens that fill in each person’s details.</p>
+          <p>We had applied as volunteers ourselves. Some of us avoided calls from unknown numbers, or never knew if we had passed.</p>
           <ul>
             <li><b>Round 1, screening:</b> pass or fail, with a booking link for those who pass</li>
-            <li><b>Round 2, interview:</b> the official invite once slots are matched</li>
+            <li><b>Round 2, interview:</b> applicants pick a slot, admins match them with interviewers, then send the official invite</li>
             <li><b>Round 3, result:</b> a bulk message that closes the round</li>
             <li>Tokens like name, project, slot and date fill in automatically</li>
             <li>HR can still send a single email for edge cases</li>
           </ul>
         </div>
+        <figure class="shot">
+          <img src="../images/Detail-work/05_OpenEdu/05_OpenEdu-email.png" alt="Email composer with a template picker and tokens to drag into the message" loading="lazy">
+          <figcaption>Interview confirmation email, with tokens on the right</figcaption>
+        </figure>
       </article>
 
       <article class="stop" id="slots" data-stop="Slots">
         <div>
           <p class="label">Stop 3 · Interview slots</p>
-          <h3>No more phoning 200 people</h3>
-          <p>Interviewers often didn’t know their availability early, so slots kept changing. I designed slot management around each project’s capacity instead of fixed times per interviewer.</p>
+          <h3>Let applicants pick their own interview slot</h3>
+          <p>Interviewers often didn’t know their availability early, so slots kept changing. I designed slot management around each project’s capacity instead of by classroom, so interviews can be booked before volunteers are placed.</p>
           <ul>
             <li>Admins set slots and a maximum number per project</li>
-            <li>Applicants pick a slot from the booking link</li>
+            <li>Applicants pick a slot from the booking link, then admins match them with interviewers</li>
             <li>Availability updates live, and full slots can’t be double-booked</li>
           </ul>
-          <p class="mine">This replaced the step where staff phoned every applicant to confirm a time.</p>
+          <p class="mine">Designed to replace phoning applicants one by one to confirm a time.</p>
         </div>
       </article>
 
@@ -128,6 +133,10 @@
             <li>Answers flow straight into the applicant’s profile and the email rounds</li>
           </ul>
         </div>
+        <figure class="shot">
+          <img src="../images/Detail-work/05_OpenEdu/05_OpenEdu-Select-candidate.png" alt="Candidate selection table with a score for each question group, a total, and pass or fail" loading="lazy">
+          <figcaption>Candidate selection, using scores from the answers</figcaption>
+        </figure>
       </article>
 
       <article class="stop" id="reporting" data-stop="Reporting">
@@ -151,7 +160,7 @@
         <p>We ran semi-structured interviews with the 2 full-time HR staff to map recruitment from start to finish. I ran sessions, took notes and helped with the analysis.</p>
         <ul>
           <li><b>Shared sheet chaos:</b> people sorted and filtered at the same time, so data got shuffled or lost, and they relied on undo and version history</li>
-          <li><b>Phone calls:</b> with about 200 applicants, staff called each person to confirm a time</li>
+          <li><b>Phone calls:</b> staff called applicants one by one to confirm a time. For a project with 200 applicants, that could mean 200 calls</li>
           <li><b>Moving slots:</b> interviewers didn’t know their availability early, so slots weren’t fixed</li>
           <li><b>Too much to read:</b> long free-text answers hid important details, like a request to change subject</li>
           <li><b>No standard way of working:</b> each person added columns or formulas their own way, and not everyone could use formulas</li>
@@ -190,8 +199,12 @@
         <ul>
           <li><b>Round 1:</b> button labels, wording and text fields weren’t clear enough, so people couldn’t finish some tasks. They were also nervous about overwriting data.</li>
           <li><b>V2:</b> clearer labels and instructions, plus reassurance around saving and editing.</li>
-          <li><b>Round 2:</b> the flow worked; we smoothed a few small drop-offs before handing off to developers.</li>
+          <li><b>Round 2:</b> both testers completed every core task. We fixed the few steps where they hesitated before handing off to developers.</li>
         </ul>
+        <figure class="shot">
+          <img src="../images/Detail-work/05_OpenEdu/05_OpenEdu-Detail-Design-UI%20Flow.png" alt="Overview of the V2 screens in Figma" loading="lazy">
+          <figcaption>V2 screens in Figma</figcaption>
+        </figure>
         <figure class="shot">
           <img src="../images/Detail-work/05_OpenEdu/05_OpenEdu-Detail-Gallery-02.png" alt="Remote testing session, the volunteer team, and a certificate of participation" loading="lazy">
           <figcaption>Remote testing, the team, and my volunteer certificate</figcaption>
@@ -214,7 +227,7 @@
   <!-- 4. REFLECTION -->
   <section class="case-sec" id="reflection" data-stop="Reflection">
     <h2><span class="num">4</span>Reflection</h2>
-    <p class="reflect">Talking to the people who use the spreadsheet every day showed problems no one had written down. The fix wasn’t a prettier sheet; it was a tool that fits how they actually work.</p>
+    <p class="reflect">Talking to the people who use the spreadsheet every day showed us problems no one had written down, like scores moving when two people sorted at once.</p>
   </section>
 
   <!-- 5. NEXT -->
