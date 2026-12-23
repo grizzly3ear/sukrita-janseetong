@@ -36,6 +36,7 @@
         <p class="case-intro">A corporate provident-fund platform by Eastspring Investments. I designed its Membership Termination flow: one request that moves from the employee, to HR, to the fund committee.</p>
         <div class="meta">
           <div><p class="label">Role</p><p>Sole UX/UI Designer</p></div>
+          <div><p class="label">Timeline</p><p>Jan–May 2025</p></div>
           <div><p class="label">Platform</p><p>Mobile · Web</p></div>
           <div><p class="label">Worked with</p><p>BA, PM, Dev, client</p></div>
           <div><p class="label">Status</p><p><span class="pill">Shipped</span></p></div>
@@ -54,7 +55,7 @@
     <div class="snap">
       <div class="snap-card">
         <p class="label">The problem</p>
-        <p>Leaving the fund meant a paper form with 10+ sections, shown to everyone whatever their reason. Nobody could see where a request was.</p>
+        <p>Leaving the fund meant calling the call center or sending paper forms. The form had 10+ sections, shown to everyone whatever their reason. Nobody could see where a request was.</p>
       </div>
       <div class="snap-card">
         <p class="label">What I did</p>
@@ -75,8 +76,8 @@
       <article class="stop" id="step-by-step" data-stop="Step by step">
         <div>
           <p class="label">Stop 1 · Conditional form</p>
-          <h3>Fewer decisions, not just fewer steps</h3>
-          <p>The client’s first draft put every paper section on one screen. I proposed a step-by-step form: pick your reason first, then see only the fields for that case.</p>
+          <h3>Show only the fields that apply</h3>
+          <p>The client’s first draft put every paper section on one screen. I proposed a step-by-step form that shows more fields only after you choose a reason and a payment method.</p>
           <ul>
             <li>22 termination cases: 8 started by the employee, 14 by the employer</li>
             <li>Payment options and required documents change with each case</li>
@@ -84,8 +85,8 @@
           </ul>
         </div>
         <figure class="shot">
-          <img src="../images/Detail-work/02_Eastspring/02_Eastspring-Detail-Design-Flow-Employee-01.png" alt="Employee termination form and request history screens" loading="lazy">
-          <figcaption>Employee: submit, then track the request</figcaption>
+          <img src="../images/Detail-work/02_Eastspring/02_Eastspring-Detail-stepbystep_oldnew.png" alt="Old design with every field on one long page, next to the new three-step form" loading="lazy">
+          <figcaption>HR web form: old design → new step-by-step design</figcaption>
         </figure>
       </article>
 
@@ -94,9 +95,9 @@
           <p class="label">Stop 2 · One flow, three roles</p>
           <h3>Each role gets the screen that fits its job</h3>
           <ul>
-            <li><b>Employee</b> on mobile: submit from anywhere</li>
+            <li><b>Employee</b> on mobile: submit in the app</li>
             <li><b>Employer / HR</b> on web: review many requests at once</li>
-            <li><b>Fund committee</b> on web and mobile: approve on site or remotely</li>
+            <li><b>Fund committee</b>: approve on web or in the app</li>
           </ul>
           <p class="mine">All three share one design system. Layout density changes by platform, the visual language stays the same.</p>
         </div>
@@ -110,7 +111,7 @@
         <div>
           <p class="label">Stop 3 · e-Signature</p>
           <h3>Sign in the app instead of on paper</h3>
-          <p>Paper signatures were the last reason to print. I added in-app signing, with validation before a request moves to the next role.</p>
+          <p>Before this, people had to sign on paper and send the documents in. I added in-app signing, with validation before a request moves to the next role.</p>
           <p class="mine">Each step sends an email, so every role knows when it is their turn.</p>
         </div>
         <figure class="shot">
@@ -130,7 +131,7 @@
       <summary>How we mapped the old process</summary>
       <div class="acc-body">
         <p>With the BA, PM and stakeholders, I mapped the paper process end to end and noted where each handoff broke: messy handwriting, missing data, and no way to check status.</p>
-        <p class="quote">The form failed not because users didn’t know the rules, but because it made everyone read all of them.</p>
+        <p class="quote">The paper form made everyone read all the rules, even the ones that didn’t apply to them.</p>
       </div>
     </details>
 
@@ -142,6 +143,10 @@
           <li>HR edits and resubmits, or cancels the request</li>
           <li>Several committee members; the request completes when the last one approves</li>
         </ul>
+        <figure class="shot">
+          <img src="../images/Detail-work/02_Eastspring/02_Eastspring-Detail-Design-Flow-Employee-01.png" alt="Employee termination form and request history screens" loading="lazy">
+          <figcaption>Employee: submit, then track the request</figcaption>
+        </figure>
         <figure class="shot">
           <img src="../images/Detail-work/02_Eastspring/02_Eastspring-Detail-Design-Flow-Employer.png" alt="Employer approval screens" loading="lazy">
           <figcaption>Employer / HR approval</figcaption>
@@ -165,7 +170,7 @@
   <!-- 4. REFLECTION -->
   <section class="case-sec" id="reflection" data-stop="Reflection">
     <h2><span class="num">4</span>Reflection</h2>
-    <p class="reflect">This project moved me from designing screens to designing a system for several roles. The clearest deliverable isn’t always the prettiest one; it’s the one that survives real system constraints.</p>
+    <p class="reflect">I learned to turn complex requirements into a flow that connects three roles, and to check with the BA and developers that it could be built.</p>
   </section>
 
   <!-- 5. NEXT -->

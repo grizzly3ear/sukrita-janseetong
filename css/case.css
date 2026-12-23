@@ -9,6 +9,7 @@
 .case-ticket h1{font-size:clamp(2.2rem,5vw,3.4rem);margin:.2rem 0 .4rem}
 .case-intro{color:var(--muted);max-width:40rem}
 .meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin-top:1.2rem;padding-top:1rem;border-top:2px dashed #d8d1c2}
+@media (min-width:861px){.meta:has(> :nth-child(5)){grid-template-columns:repeat(5,minmax(0,1fr))}}
 .meta p:last-child{font-weight:700;font-size:.92rem}
 .case-ticket-stub{flex:0 0 78px;border-left:2px dashed var(--ink);background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;font-weight:700;letter-spacing:.2em}
 .pill{display:inline-block;padding:.05rem .55rem;border-radius:6px;background:var(--lime);border:1.5px solid var(--ink)}
